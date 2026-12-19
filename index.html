@@ -4,40 +4,143 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>سودانز | الشأن السوداني بعيون المواطن</title>
-<meta name="description" content="سودانز: متابعة الشأن السوداني وأثر الحرب على المواطن والاقتصاد والحياة اليومية، بمصادر موثقة.">
+<meta name="description" content="سودانز: منصة مستقلة لمتابعة الشأن السوداني وأثر الحرب على المواطن والاقتصاد والحياة اليومية، بمصادر موثقة. كل خبر له مصدر، وكل رقم له سند.">
+<meta property="og:title" content="سودانز | الشأن السوداني بعيون المواطن">
+<meta property="og:description" content="كل خبر له مصدر، وكل رقم له سند.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#17211b;--paper:#f7f3ea;--green:#0c6b3f;--red:#b42318;--gold:#c99a2c;--card:#fffdf8}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.8}
-header{background:linear-gradient(135deg,#0a4d2c,#0c6b3f 55%,#123);color:#fff;padding:56px 20px 44px;text-align:center}
-.badge{display:inline-block;border:1px solid #ffffff66;border-radius:999px;padding:2px 14px;font-size:14px}
-h1{font-size:clamp(40px,8vw,72px);margin:10px 0 4px;letter-spacing:-1px}
-.tag{font-size:clamp(18px,3vw,24px);opacity:.94;margin:0}
-.rule{width:120px;height:5px;margin:22px auto 0;border-radius:99px;background:linear-gradient(90deg,var(--red) 33%,#fff 33% 66%,#111 66%)}
-main{max-width:980px;margin:0 auto;padding:28px 18px 48px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid #e5dcc8;border-top:4px solid var(--green);border-radius:16px;padding:20px;box-shadow:0 8px 24px #0000000d}
-.card:nth-child(2){border-top-color:var(--red)}.card:nth-child(3){border-top-color:var(--gold)}
-.card h2{margin:0 0 6px;font-size:21px}.card p{margin:0;color:#46524a}
-.note{margin-top:22px;background:#17211b;color:#f7f3ea;border-radius:16px;padding:22px}
-.note strong{color:#ffd98a}
-footer{text-align:center;color:#6b756d;padding:24px;font-size:14px}
+:root{--ink:#17211b;--muted:#526057;--paper:#f7f3ea;--card:#fffdf8;--green:#0c6b3f;--green2:#0a4d2c;--red:#b42318;--gold:#c99a2c;--line:#e5dcc8;--shadow:0 10px 30px #00000014}
+body.dark{--ink:#eef2ec;--muted:#a9b5ab;--paper:#101612;--card:#182019;--line:#2a352c;--shadow:0 10px 30px #00000055}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,Tahoma,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}
+.topbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1080px;margin:auto;display:flex;align-items:center;gap:18px;padding:10px 18px}
+.logo{font-family:Amiri,serif;font-size:30px;font-weight:700;color:var(--green)}
+body.dark .logo{color:#4cc38a}
+nav{display:flex;gap:16px;margin-inline-start:auto;font-weight:600;font-size:15px;flex-wrap:wrap}
+nav a:hover{color:var(--red)}
+.toggle{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 14px;cursor:pointer;font-family:inherit;font-weight:600}
+.hero{background:linear-gradient(140deg,#072e1c,#0c6b3f 55%,#7a1a12 130%);color:#fff;text-align:center;padding:72px 20px 60px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -10% -70% -10%;height:220px;background:radial-gradient(closest-side,#c99a2c55,transparent);pointer-events:none}
+.badge{display:inline-block;border:1px solid #ffffff77;border-radius:999px;padding:2px 16px;font-size:14px}
+.hero h1{font-family:Amiri,serif;font-size:clamp(56px,11vw,104px);margin:8px 0 0;line-height:1.15}
+.tag{font-size:clamp(19px,3.4vw,27px);margin:2px 0 0;opacity:.95}
+.rule{width:150px;height:6px;margin:26px auto 0;border-radius:99px;background:linear-gradient(90deg,var(--red) 33%,#fff 33% 66%,#111 66%)}
+.hero p.lead{max-width:680px;margin:22px auto 0;opacity:.92}
+main{max-width:1080px;margin:auto;padding:36px 18px 56px}
+h2.sec{font-family:Amiri,serif;font-size:34px;margin:44px 0 6px}
+.sec-sub{color:var(--muted);margin:0 0 20px}
+.featured{display:grid;grid-template-columns:1.2fr .8fr;gap:0;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.featured .art{min-height:280px;background:linear-gradient(150deg,#0a4d2c,#0c6b3f 45%,#c99a2c 115%);display:flex;align-items:flex-end;padding:22px;color:#fff}
+.featured .art span{font-family:Amiri,serif;font-size:26px;line-height:1.5}
+.featured .body{padding:26px}
+.kicker{color:var(--red);font-weight:700;font-size:14px}
+.meta{color:var(--muted);font-size:14px}
+.featured h3,.card h3{margin:6px 0;font-size:24px;line-height:1.5}
+.btn{display:inline-block;margin-top:14px;background:var(--green);color:#fff;padding:8px 22px;border-radius:999px;font-weight:700}
+.btn:hover{background:var(--green2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow);border-top:5px solid var(--green)}
+.card.r{border-top-color:var(--red)}.card.g{border-top-color:var(--gold)}
+.card p{color:var(--muted);margin:4px 0 0}
+.share{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.share a{border:1px solid var(--line);border-radius:999px;padding:3px 16px;font-size:14px;font-weight:600;background:var(--paper)}
+.share a:hover{border-color:var(--green);color:var(--green)}
+.policy{margin-top:48px;background:#17211b;color:#f7f3ea;border-radius:20px;padding:34px;box-shadow:var(--shadow)}
+.policy h2{font-family:Amiri,serif;margin:0 0 8px;font-size:32px;color:#ffd98a}
+.policy ul{margin:10px 0 0;padding-inline-start:22px}
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:8px}
+footer{border-top:1px solid var(--line);text-align:center;color:var(--muted);padding:30px 18px;font-size:15px}
+footer .logo{font-size:26px}
+@media(max-width:760px){.featured{grid-template-columns:1fr}nav{display:none}}
 </style>
 </head>
 <body>
-<header>
-  <span class="badge">قريباً</span>
-  <h1>سودانز</h1>
-  <p class="tag">الشأن السوداني بعيون المواطن</p>
-  <div class="rule" aria-hidden="true"></div>
-</header>
+<header class="topbar"><div class="topbar-in">
+<a class="logo" href="#">سودانز</a>
+<nav>
+<a href="#latest">أحدث المقالات</a><a href="#sections">الأقسام</a><a href="#policy">المبدأ التحريري</a><a href="#about">من نحن</a>
+</nav>
+<button class="toggle" onclick="document.body.classList.toggle('dark')">الوضع الليلي</button>
+</div></header>
+
+<section class="hero">
+<span class="badge">منصة مستقلة</span>
+<h1>سودانز</h1>
+<p class="tag">الشأن السوداني بعيون المواطن</p>
+<div class="rule" aria-hidden="true"></div>
+<p class="lead">نتابع أثر الحرب والسياسة والاقتصاد على حياة الناس اليومية: الأسعار، الدواء، الوقود، والخدمات. كل خبر له مصدر، وكل رقم له سند.</p>
+</section>
+
 <main>
-  <section class="grid">
-    <article class="card"><h2>المواطن يدفع الفاتورة</h2><p>أثر الحرب على الأسعار والمعيشة والخدمات، كما يلمسه الناس في يومهم.</p></article>
-    <article class="card"><h2>السياسة بالأرقام</h2><p>قراءة هادئة في الموازنة وسعر الصرف والاقتصاد، بعيداً عن الضجيج.</p></article>
-    <article class="card"><h2>مال وتقنية وكرة</h2><p>موضوعات عملية من المحاسبة والتقنية والذكاء الاصطناعي وكرة القدم.</p></article>
-  </section>
-  <section class="note"><strong>مبدأنا بسيط:</strong> كل خبر له مصدر، وكل رقم له سند. نفرّق بين الخبر المؤكد والادعاء والرأي، ولا ننشر ما لا نستطيع التحقق منه.</section>
+<h2 class="sec" id="latest">أحدث المقالات</h2>
+<p class="sec-sub">مقالات منشورة على صفحة الكاتب، تُقرأ كاملة من مصدرها.</p>
+
+<article class="featured">
+<div class="art"><span>«هل بقي في السودان مكان آمن فعلاً؟»</span></div>
+<div class="body">
+<div class="kicker">المواطن يدفع الفاتورة</div>
+<h3>القضارف لم تعد بعيدة عن الحرب</h3>
+<p class="meta">16 ديسمبر 2026</p>
+<p>وصلت المسيرات إلى سماء القضارف وتصدت لها المضادات الأرضية، وبين رواية الوالي عن غياب الخسائر وتقارير طبية عن قتيل وجرحى، عاش المواطن الرعب. مقال عن خطورة اتساع الجبهة الشرقية وأثرها على الغذاء والأسواق وحماية المدنيين.</p>
+<a class="btn" href="https://facebook.com/1572593222/posts/pfbid01BPg4kF9tTxrhh8MZqZSwacq6LFb89p18avYR5WKFnRpW6qeBisVMcZWurs1kmUFl/" target="_blank" rel="noopener">اقرأ المقال كاملاً</a>
+<div class="share">
+<a href="https://wa.me/?text=%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D8%B2%20%7C%20%D8%A7%D9%84%D9%82%D8%B6%D8%A7%D8%B1%D9%81%20%D9%84%D9%85%20%D8%AA%D8%B9%D8%AF%20%D8%A8%D8%B9%D9%8A%D8%AF%D8%A9%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%AD%D8%B1%D8%A8" target="_blank" rel="noopener">شارك واتساب</a>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fahmedalsyal14.github.io%2FSUDANZ%2F" target="_blank" rel="noopener">شارك فيسبوك</a>
+</div>
+</div>
+</article>
+
+<div class="grid" style="margin-top:18px">
+<article class="card">
+<div class="kicker">المواطن يدفع الفاتورة</div>
+<h3>المواطن يدفع الفاتورة</h3>
+<p class="meta">12 ديسمبر 2026</p>
+<p>نشرات الأخبار تتحدث عن العمليات والوزارات والعقوبات، والمواطن يسمعها بطريقة أخرى: بيت تُرك، ودواء غلا، وراتب يخسر قيمته. أرقام النزوح وسعر الصرف والوقود كما وثّقتها مصادرها في حينها.</p>
+<a class="btn" href="https://facebook.com/1572593222/posts/pfbid026yKa6vuk82BSGwLqnSQyZCwf7QoYBDGuun3UXXcfdkgm4vH3ShKnRH5ZvYLPrG37l/" target="_blank" rel="noopener">اقرأ المقال كاملاً</a>
+</article>
+<article class="card g">
+<div class="kicker">مال وتقنية وكرة</div>
+<h3>جرّبت مساعداً شخصياً ذكياً على هاتفي</h3>
+<p class="meta">17 ديسمبر 2026</p>
+<p>تجربة عملية مع تطبيق Instinct للمساعد الشخصي على آيفون: ما الذي يستطيع فعله، وحدود التجربة كما هي دون مبالغة.</p>
+<a class="btn" href="https://facebook.com/ahmedalsyal22" target="_blank" rel="noopener">تابع على فيسبوك</a>
+</article>
+</div>
+
+<h2 class="sec" id="sections">الأقسام</h2>
+<p class="sec-sub">ثلاثة محاور ثابتة، بزاوية واحدة: أثر كل حدث على المواطن.</p>
+<div class="grid">
+<section class="card"><h3>المواطن يدفع الفاتورة</h3><p>أثر الحرب على الأسعار والمعيشة والخدمات، كما يلمسه الناس في يومهم.</p></section>
+<section class="card r"><h3>السياسة بالأرقام</h3><p>قراءة هادئة في الموازنة وسعر الصرف والاقتصاد، بعيداً عن الضجيج.</p></section>
+<section class="card g"><h3>مال وتقنية وكرة</h3><p>موضوعات عملية من المحاسبة والتقنية والذكاء الاصطناعي وكرة القدم.</p></section>
+</div>
+
+<section class="policy" id="policy">
+<h2>مبدأنا التحريري</h2>
+<p>مبدأنا بسيط: كل خبر له مصدر، وكل رقم له سند.</p>
+<ul>
+<li>نفرّق بين الخبر المؤكد والادعاء والرأي، ونسمّي كلاً باسمه.</li>
+<li>عند تعارض الروايات نعرضها منسوبة لأصحابها، ولا نحسم ما لم يُحسم.</li>
+<li>لا ننشر رقماً دون تاريخه ومصدره، ولا خبراً لا نستطيع التحقق منه.</li>
+<li>شكاوى الناس عن أموالهم وخدماتهم تُنشر كشكاوى، لا كحقائق، حتى يثبت غير ذلك رسمياً.</li>
+</ul>
+</section>
+
+<h2 class="sec" id="about">من نحن</h2>
+<div class="about">
+<section class="card"><h3>عن سودانز</h3><p>منصة مستقلة يكتبها سوداني مقيم في السعودية، مهتم بالسياسة والشأن السوداني وأثر الحرب على المواطن والاقتصاد والجنيه السوداني، إلى جانب المال والتقنية والكرة.</p></section>
+<section class="card g"><h3>تابعنا وتواصل</h3><p>المقالات تُنشر أولاً على فيسبوك، وتُجمع هنا في أرشيف واحد.</p>
+<div class="share"><a href="https://facebook.com/ahmedalsyal22" target="_blank" rel="noopener">فيسبوك</a></div></section>
+</div>
 </main>
-<footer>سودانز © 2026 — صفحة انطلاق أولى، تُطوَّر تباعاً.</footer>
+
+<footer>
+<div class="logo">سودانز</div>
+<p>الشأن السوداني بعيون المواطن — كل خبر له مصدر، وكل رقم له سند.<br>سودانز © 2026</p>
+</footer>
 </body>
 </html>
