@@ -72,13 +72,32 @@ main{padding-top:22px}h2.sec{line-height:1.4}.news-title{margin-top:0!important}
 @media(max-width:760px){html{scroll-padding-top:112px}.topbar-in{display:grid;grid-template-columns:1fr auto;padding:7px 14px 0;row-gap:0}.logo{font-size:26px}.topbar nav{display:flex;grid-row:2;grid-column:1/-1;justify-content:flex-start;margin:0;row-gap:0;column-gap:16px;font-size:14px}.toggle{min-height:44px;padding-inline:11px;justify-content:center}.hero{padding:26px 16px 28px}.hero p.lead{font-size:15px}.news-grid,.pricebox .grid{grid-template-columns:1fr}.news-grid .card,.analysis-card,.pricebox{padding:18px}main{padding-inline:14px}.news-grid{gap:13px}h2.sec{font-size:30px}.pricebox .grid>div+div{border-top:1px solid var(--line);padding-top:10px}}
 @media(max-width:370px){.topbar nav{column-gap:11px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body{transition:none}}
+
+/* SUDANZ football scores */
+.scores{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.55fr);gap:14px 24px;align-items:start;color:#f8fff9;background:linear-gradient(117deg,#072e20,#0c4b34 63%,#124b2d);border:1px solid #0e5238;border-radius:22px;margin:0 0 30px;padding:23px;overflow:hidden;box-shadow:0 12px 25px #0a332922}
+body.dark .scores{background:linear-gradient(117deg,#0a291f,#103d2c);border-color:#2f624d}
+.scores-pitch{position:absolute;z-index:-1;inset:auto -30px -105px auto;width:350px;max-width:100%;height:auto;color:#b6e7bd;opacity:.15;pointer-events:none;transform:rotate(-13deg)}
+.scores-header{grid-column:1;grid-row:1;align-self:center}
+.scores-kicker{font-size:13px;color:#c6ebd3;font-weight:700;margin:0;display:flex;align-items:center;gap:6px}
+.scores-kicker svg{inline-size:17px;block-size:17px}
+.scores h2{font-size:clamp(29px,4vw,44px);line-height:1.3;margin:4px 0 3px;font-family:Amiri,serif}
+.scores-desc{font-size:15px;color:#d7ede0;margin:0;line-height:1.6}
+.scores-status{display:inline-block;margin-top:12px;color:#ffe8b9;background:#332b175c;border:1px solid #ffdd9e66;border-radius:20px;padding:1px 8px;font-size:12px;font-weight:700}
+.scores-feed{grid-column:2;grid-row:1/span 2;min-width:0;padding:0;background:#f3f6f4;border:1px solid #ffffff54;border-radius:14px;overflow:hidden}
+body.dark .scores-feed{background:#13181e;border-color:#ffffff30}
+.scores-feed iframe{display:block;width:100%;height:263px;border:0}
+.scores-foot{grid-column:1;grid-row:2;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;line-height:1.4;gap:1px;align-self:start;font-size:14px}
+.scores-foot a{display:inline-flex;min-height:44px;align-items:center;gap:6px;color:#e3ffec;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.scores-foot a:focus-visible{outline-color:#bce4cb}
+@media(max-width:760px){.scores{grid-template-columns:minmax(0,1fr);padding:14px 13px 8px;gap:9px;margin-bottom:24px}.scores-header,.scores-feed,.scores-foot{grid-column:1;grid-row:auto}.scores-header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 6px;align-items:center}.scores-kicker{grid-column:1/-1}.scores h2{grid-column:1}.scores-desc{grid-column:1/-1;grid-row:3;font-size:13px}.scores-status{grid-column:2;grid-row:2;margin:0;font-size:11px}.scores-feed iframe{height:222px}.scores-foot{flex-direction:row;flex-wrap:wrap;justify-content:space-between;gap:0 10px;font-size:12px}.scores-foot a{gap:4px}.scores-pitch{width:260px}}
+@media(max-width:370px){.topbar .scores-nav{display:none}.scores-foot{justify-content:flex-start}.scores h2{font-size:26px}}
 </style>
 </head>
 <body>
 <header class="topbar"><div class="topbar-in">
 <a class="logo" href="#">سودانز</a>
 <nav aria-label="التنقل الرئيسي">
-<a href="#news">الأخبار</a><a href="#analysis">قراءة وتفسير</a><a href="#latest">أرشيف المقالات</a><a href="#sections">الأقسام</a>
+<a href="#news">الأخبار</a><a class="scores-nav" href="#scores">المباريات</a><a href="#analysis">قراءة وتفسير</a><a href="#latest">أرشيف المقالات</a><a href="#sections">الأقسام</a>
 </nav>
 <button type="button" class="toggle" aria-pressed="false" onclick="this.setAttribute('aria-pressed', document.body.classList.toggle('dark'))">الوضع الليلي</button>
 </div></header>
@@ -92,6 +111,27 @@ main{padding-top:22px}h2.sec{line-height:1.4}.news-title{margin-top:0!important}
 </section>
 
 <main>
+<section class="scores" id="scores" aria-labelledby="scores-title">
+<svg class="scores-pitch" aria-hidden="true" viewBox="0 0 360 216" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="1" width="358" height="214" rx="12"/><path d="M180 1v214M1 53h60v110H1m358-110h-60v110h60M1 80h25v56H1m358-56h-25v56h25"/><circle cx="180" cy="108" r="32"/><circle cx="180" cy="108" r="2"/></svg>
+<div class="scores-header"><p class="scores-kicker"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="m12 8 4 3-1.5 4.5h-5L8 11zm0 0V3m4 8 4.8-1.4m-6.3 5.9 2.9 3.8m-7.9-3.8-2.9 3.8M8 11 3.2 9.6"/></svg>كرة القدم</p><h2 id="scores-title">مباريات الآن</h2><p class="scores-desc">نتائج المباريات الجارية. مرّر داخل القائمة لمشاهدة المزيد.</p></div>
+<div class="scores-feed"><iframe id="scores-frame" title="نتائج المباريات المباشرة من ScoreMondo" src="https://scoremondo.com/widget/frame?type=live&amp;lang=ar&amp;theme=light" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe></div>
+<div class="scores-foot"><a href="https://scoremondo.com/ar/">النتائج من <bdi>ScoreMondo</bdi></a><a href="https://www.fotmob.com/ar">تابع على <bdi>FotMob</bdi><span aria-hidden="true">↗</span></a></div>
+</section>
+<script>
+(() => {
+  const frame = document.getElementById('scores-frame');
+  let theme = 'light';
+  new MutationObserver(() => {
+    const next = document.body.classList.contains('dark') ? 'dark' : 'light';
+    if (theme === next) return;
+    theme = next;
+    const src = new URL(frame.src);
+    src.searchParams.set('theme', theme);
+    frame.src = src.href;
+  }).observe(document.body, {attributes: true, attributeFilter: ['class']});
+})();
+</script>
+
 <section id="news" aria-labelledby="news-title">
 <p class="eyebrow"><time datetime="2026-12-19">١٩ ديسمبر ٢٠٢٦</time></p>
 <h2 class="sec news-title" id="news-title">أحدث الأخبار</h2>
@@ -208,4 +248,3 @@ main{padding-top:22px}h2.sec{line-height:1.4}.news-title{margin-top:0!important}
 </footer>
 </body>
 </html>
-
