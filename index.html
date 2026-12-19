@@ -56,15 +56,31 @@ h2.sec{font-family:Amiri,serif;font-size:34px;margin:44px 0 6px}
 footer{border-top:1px solid var(--line);text-align:center;color:var(--muted);padding:30px 18px;font-size:15px}
 footer .logo{font-size:26px}
 @media(max-width:760px){.featured{grid-template-columns:1fr}nav{display:none}}
+
+/* SUDANZ: local editorial preview */
+:root{--link:#0a6038;--label:#8a3e24}body.dark{--link:#81ddb1;--label:#f1b38c}
+.topbar-in{column-gap:16px}.topbar nav a,.toggle{min-height:44px;display:inline-flex;align-items:center}.topbar nav a{white-space:nowrap}.topbar nav{gap:16px}
+:focus-visible{outline:2px solid var(--link);outline-offset:4px} html{scroll-padding-top:90px}
+.hero{padding:37px 20px 33px}.hero h1{font-size:clamp(55px,8vw,86px);margin-top:4px}.hero .rule{margin-top:17px}.hero p.lead{margin-top:14px}
+.preview-status{font-size:14px;font-weight:700;margin:0;text-align:center;background:var(--card);padding:5px 12px;border-bottom:1px solid var(--line);color:var(--label)}
+main{padding-top:22px}h2.sec{line-height:1.4}.news-title{margin-top:0!important}.news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.news-grid .card h3,.analysis-card h3{font-size:clamp(20px,3vw,25px)}
+.eyebrow{font-size:14px;font-weight:700;color:var(--label);margin:0 0 2px}.source-links{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:.8rem;font-size:14px;margin-top:10px;color:var(--muted)}
+.source-links a,.number-source{color:var(--link);text-decoration:underline;text-underline-offset:3px;display:inline-block;padding-block:8px;line-height:26px}.source-links a:hover,.number-source:hover{text-decoration-thickness:2px}.news-grid .card>p + p,.analysis-card>p+p{margin-top:.7em}
+.pricebox{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:18px 24px;margin-top:32px}.pricebox .grid{margin-top:8px;grid-template-columns:repeat(3,minmax(0,1fr))}.pricebox .kicker{color:var(--label)}.pricebox .number-source{padding:0}
+.analysis-card p{max-inline-size:81ch}footer .footer-links{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}footer .footer-links a{min-height:44px;display:inline-flex;align-items:center;color:var(--link);text-decoration:underline;text-underline-offset:4px}
+.analysis-card .flow{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.analysis-card .flow span{border-radius:28px;background:var(--paper);border:1px solid var(--line);padding:3px 13px;font-size:14px;font-weight:700}
+@media(max-width:760px){html{scroll-padding-top:112px}.topbar-in{display:grid;grid-template-columns:1fr auto;padding:7px 14px 0;row-gap:0}.logo{font-size:26px}.topbar nav{display:flex;grid-row:2;grid-column:1/-1;justify-content:flex-start;margin:0;row-gap:0;column-gap:16px;font-size:14px}.toggle{min-height:44px;padding-inline:11px;justify-content:center}.hero{padding:26px 16px 28px}.hero p.lead{font-size:15px}.news-grid,.pricebox .grid{grid-template-columns:1fr}.news-grid .card,.analysis-card,.pricebox{padding:18px}main{padding-inline:14px}.news-grid{gap:13px}h2.sec{font-size:30px}.pricebox .grid>div+div{border-top:1px solid var(--line);padding-top:10px}}
+@media(max-width:370px){.topbar nav{column-gap:11px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body{transition:none}}
 </style>
 </head>
 <body>
 <header class="topbar"><div class="topbar-in">
 <a class="logo" href="#">سودانز</a>
-<nav>
-<a href="#latest">أحدث المقالات</a><a href="#sections">الأقسام</a><a href="#policy">المبدأ التحريري</a><a href="#about">من نحن</a>
+<nav aria-label="التنقل الرئيسي">
+<a href="#news">الأخبار</a><a href="#analysis">قراءة وتفسير</a><a href="#latest">أرشيف المقالات</a><a href="#sections">الأقسام</a>
 </nav>
-<button class="toggle" onclick="document.body.classList.toggle('dark')">الوضع الليلي</button>
+<button type="button" class="toggle" aria-pressed="false" onclick="this.setAttribute('aria-pressed', document.body.classList.toggle('dark'))">الوضع الليلي</button>
 </div></header>
 
 <section class="hero">
@@ -76,17 +92,54 @@ footer .logo{font-size:26px}
 </section>
 
 <main>
-<section aria-label="أرقام اليوم" style="background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px 24px;margin-top:6px">
-<div class="kicker">أرقام اليوم — السبت 19 ديسمبر 2026</div>
-<div class="grid" style="margin-top:12px">
-<div><strong>الدولار نقداً في السوق الموازي</strong><br>شراء 12,700 جنيه · بيع 13,000 جنيه<br><span class="meta">منتصف تعاملات اليوم — المصدر: <a href="https://www.sudanakhbar.com/1891798" target="_blank" rel="noopener" style="text-decoration:underline">أخبار السودان</a></span></div>
-<div><strong>الدولار في التحويلات الإلكترونية</strong><br>متوسط بيع 13,250 جنيهاً<br><span class="meta">نطاق 13,100–13,400 — المصدر: <a href="https://www.sudanakhbar.com/1891798" target="_blank" rel="noopener" style="text-decoration:underline">أخبار السودان</a></span></div>
-<div><strong>جالون البنزين في محطات الخرطوم</strong><br>نحو 57,000 جنيه<br><span class="meta">الجمعة 18 ديسمبر 2026 — المصدر: Ultra Sudan</span></div>
+<section id="news" aria-labelledby="news-title">
+<p class="eyebrow"><time datetime="2026-12-19">١٩ ديسمبر ٢٠٢٦</time></p>
+<h2 class="sec news-title" id="news-title">أحدث الأخبار</h2>
+<p class="sec-sub">أخبار السودان من زاوية الناس: الدواء، الخدمات، وتكاليف المعيشة.</p>
+<div class="grid news-grid">
+<article class="card" id="khartoum-medicines">
+<div class="kicker" style="color:var(--label)">خبر · صحة · الخرطوم</div>
+<h3>الدواء لا يزال عبئاً على أسر عادت إلى الخرطوم</h3>
+<p>رصدت الجزيرة في ١٩ ديسمبر صعوبات تواجه بعض الأسر العائدة إلى الخرطوم في شراء أدوية الأمراض المزمنة بانتظام. وفي شمبات، تساعد صيدلية خيرية بعض المرضى في الحصول على أدويتهم.</p>
+<p>وفي تقرير ميداني منفصل نشرته مداميك في ١٥ ديسمبر، تحدث مرضى وصيدلي عن نقص بعض الأدوية وتفاوت أسعارها بين الصيدليات. هذه الصورة تخص الحالات التي رصدها التقريران، ولا تعني أن الأسعار أو توفر الأدوية يتساويان في كل أحياء العاصمة.</p>
+<div class="source-links"><span>المصادر:</span><a href="https://www.aljazeera.com/features/2026/12/19/my-son-struggles-to-breathe-sudans-displaced-face-medicine-shortages">الجزيرة، ١٩ ديسمبر</a><a href="https://www.medameek.com/?p=211932">مداميك، ١٥ ديسمبر</a></div>
+</article>
+<article class="card g" id="blue-nile-aid">
+<div class="kicker" style="color:var(--label)">خبر · خدمات · النيل الأزرق</div>
+<h3>عيادات متنقلة إضافية للنازحين في النيل الأزرق</h3>
+<p>أفاد دارفور٢٤ في ١٨ ديسمبر، نقلاً عن الأمم المتحدة، بأن شركاءها أرسلوا عيادات متنقلة إضافية إلى مواقع نزوح في ولاية النيل الأزرق وزوّدوا ١٣ مرفقاً صحياً في محلية الروصيرص بالأدوية.</p>
+<p>وتأتي هذه الخطوات فيما قالت اليونيسف في ١٤ ديسمبر إن انعدام الأمن أجبر أكثر من ١٣٧ ألف شخص على النزوح في الولاية بين ١٥ أكتوبر و٢٥ نوفمبر. وأوضحت المنظمة أن القتال ونقص الوقود لا يزالان يعرقلان إيصال المساعدة إلى بعض المناطق.</p>
+<div class="source-links"><span>المصادر:</span><a href="https://darfur24.com/en/2026/12/18/un-partners-expand-aid-to-displaced-people-in-blue-nile/">دارفور٢٤، ١٨ ديسمبر</a><a href="https://www.unicef.org/sudan/press-releases/operational-update-escalating-conflict-blue-nile-state-and-its-impact-children">اليونيسف، ١٤ ديسمبر</a></div>
+</article>
 </div>
-<p class="meta" style="margin:14px 0 0">أرقام استرشادية بتاريخها ومصدرها، وتختلف بحسب المدينة وطريقة التعامل.</p>
 </section>
 
-<h2 class="sec" id="latest">أحدث المقالات</h2>
+<section aria-labelledby="numbers" class="pricebox">
+<h2 class="eyebrow" id="numbers">رصد الأسعار · السبت <time datetime="2026-12-19">١٩ ديسمبر ٢٠٢٦</time></h2>
+<div class="grid">
+<div><strong>الدولار نقداً في السوق الموازي</strong><br>شراء 12,700 جنيه · بيع 13,000 جنيه<br><span class="meta">منتصف تعاملات اليوم — المصدر: <a href="https://www.sudanakhbar.com/1891798" target="_blank" rel="noopener" style="text-decoration:underline">أخبار السودان</a></span></div>
+<div><strong>الدولار في التحويلات الإلكترونية</strong><br>متوسط بيع 13,250 جنيهاً<br><span class="meta">من <bdi>13,100</bdi> إلى <bdi>13,400</bdi> جنيه — المصدر: <a href="https://www.sudanakhbar.com/1891798" target="_blank" rel="noopener" style="text-decoration:underline">أخبار السودان</a></span></div>
+<div><strong>جالون البنزين في محطات الخرطوم</strong><br>نحو 57,000 جنيه<br><span class="meta">رصد ١٨ ديسمبر · <a class="number-source" href="https://elhasel.com/news/story/404">الحاصل عن الترا سودان</a></span></div>
+</div>
+<p class="meta" style="margin:14px 0 0">الرصد استرشادي في التاريخ المحدد، وقد تختلف الأسعار بحسب المدينة وطريقة التعامل.</p>
+</section>
+
+<section aria-labelledby="analysis">
+<h2 class="sec" id="analysis">قراءة وتفسير</h2>
+<article class="card analysis-card" id="fuel-explainer">
+<div class="kicker" style="color:var(--label)">مقال تفسيري · الوقود وتكاليف المعيشة</div>
+<h3>خفض سعر البنزين: لماذا يختلف سعر المحطة عن سعر القرار؟</h3>
+<p class="meta"><time datetime="2026-12-19">١٩ ديسمبر ٢٠٢٦</time></p>
+<div class="flow" aria-label="محاور المقال"><span>سعر التوريد</span><span>سعر المحطة</span><span>توفر الوقود</span></div>
+<p><strong>سعر التوريد ليس سعر التعبئة.</strong> ذكرت إذاعة دبنقا أن المؤسسة السودانية للنفط أعلنت في ١٦ ديسمبر سعراً للتر البنزين قدره ١٠٬٨٠٠ جنيه للشركات و١٠٬٩٥٠ جنيهاً للوكلاء. هذان الرقمان ليسا تسعيرة موحدة للمستهلك.</p>
+<p><strong>سعر المحطة يتغير من مكان إلى آخر.</strong> في الخرطوم، نقل «الحاصل» عن رصد «الترا سودان» بدء البيع بسعر ١٢٬٧٢٨ جنيهاً للتر في عدد من المحطات في ١٨ ديسمبر. ووثّقت دبنقا اختلاف التسعيرات المعلنة بين ولايات ومحليات أخرى. لذلك لا يكفي تداول رقم واحد من دون اسم المدينة وتاريخ الرصد.</p>
+<p><strong>توفر الوقود سؤال آخر.</strong> قالت دبنقا أيضاً إن مواطنين اشتكوا من إغلاق محطات أو توقفها عن البيع في العاصمة. فالسعر المعلن لا يخبرنا وحده إن كانت المحطة تبيع فعلاً، ولا إن كان أثر التخفيض وصل إلى أجرة المواصلات. هذه هي الأرقام التي تستحق المتابعة بعد القرار: سعر التعبئة، وتوفر الوقود، والأجرة التي يدفعها الراكب.</p>
+<div class="source-links"><span>المصادر:</span><a href="https://www.dabangasudan.org/ar/all-news/article/انخفاض-أسعار-البنزين-في-ولايات-سوداني">راديو دبنقا، ١٧ ديسمبر</a><a href="https://elhasel.com/news/story/404">الحاصل عن الترا سودان، ١٨ ديسمبر</a></div>
+</article>
+</section>
+
+
+<h2 class="sec" id="latest">أرشيف المقالات</h2>
 <p class="sec-sub">مقالات منشورة على صفحة الكاتب، تُقرأ كاملة من مصدرها.</p>
 
 <article class="featured">
@@ -143,7 +196,7 @@ footer .logo{font-size:26px}
 <h2 class="sec" id="about">من نحن</h2>
 <div class="about">
 <section class="card"><h3>عن سودانز</h3><p>منصة مستقلة يكتبها سوداني مقيم في السعودية، مهتم بالسياسة والشأن السوداني وأثر الحرب على المواطن والاقتصاد والجنيه السوداني، إلى جانب المال والتقنية والكرة.</p></section>
-<section class="card g"><h3>تابعنا وتواصل</h3><p>المقالات تُنشر أولاً على فيسبوك، وتُجمع هنا في أرشيف واحد.</p>
+<section class="card g"><h3>تابعنا وتواصل</h3><p>تجد هنا الأخبار والمقالات التفسيرية، إلى جانب أرشيف مقالات الكاتب المنشورة على فيسبوك.</p>
 <div class="share"><a href="https://facebook.com/ahmedalsyal22" target="_blank" rel="noopener">فيسبوك</a></div></section>
 </div>
 </main>
@@ -151,6 +204,8 @@ footer .logo{font-size:26px}
 <footer>
 <div class="logo">سودانز</div>
 <p>الشأن السوداني بعيون المواطن — كل خبر له مصدر، وكل رقم له سند.<br>سودانز © 2026</p>
+<div class="footer-links"><a href="#policy">المبدأ التحريري</a><a href="#about">من نحن</a></div>
 </footer>
 </body>
 </html>
+
