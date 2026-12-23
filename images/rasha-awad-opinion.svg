@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="t d">
+<title id="t">ميزان العدالة وألوان مستوحاة من السودان</title>
+<desc id="d">رسم تجريدي لميزان عدالة وخطوط نهرية وزخارف هندسية على خلفية خضراء داكنة.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#08291e"/><stop offset=".55" stop-color="#0c5637"/><stop offset="1" stop-color="#3c1b1b"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#d6aa4a" stop-opacity=".26"/><stop offset="1" stop-color="#d6aa4a" stop-opacity="0"/></radialGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4d88b"/><stop offset=".5" stop-color="#c99a2c"/><stop offset="1" stop-color="#f7e4b2"/></linearGradient>
+  <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#f2e4c4" opacity=".16"/></pattern>
+</defs>
+<rect width="1200" height="520" fill="url(#bg)"/>
+<rect width="1200" height="520" fill="url(#dots)"/>
+<ellipse cx="600" cy="245" rx="330" ry="280" fill="url(#glow)"/>
+<g fill="none" stroke="#e7cd85" stroke-opacity=".24" stroke-width="2">
+  <path d="M0 75C200 140 220 20 410 90s245 52 390-5 238-57 400 4"/>
+  <path d="M0 102C184 169 247 55 410 119s264 52 390-6 245-48 400 9"/>
+  <path d="M0 436c184-67 247 47 410-17s264-52 390 6 245 48 400-9"/>
+  <path d="M0 463c200-65 220 55 410-15s245-52 390 5 238 57 400-4"/>
+</g>
+<g fill="none" stroke="#f2e3c4" stroke-opacity=".17" stroke-width="1.5">
+  <circle cx="135" cy="260" r="94"/><circle cx="135" cy="260" r="76"/><path d="M41 260h188M135 166v188M68 193l134 134m0-134L68 327"/>
+  <circle cx="1065" cy="260" r="94"/><circle cx="1065" cy="260" r="76"/><path d="M971 260h188m-94-94v188m-67-161 134 134m0-134L998 327"/>
+</g>
+<g fill="none" stroke="url(#metal)" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="600" cy="112" r="16" stroke-width="5"/>
+  <path d="M600 130v270M408 205h384M600 132l-31 41h62z" stroke-width="8"/>
+  <path d="M437 207l-49 102m49-102 49 102m276-102-49 102m49-102 49 102" stroke-width="4"/>
+  <path d="M369 309q68 64 136 0M695 309q68 64 136 0" stroke-width="7"/>
+  <path d="M550 402h100m-124 20h148" stroke-width="8"/>
+</g>
+<g fill="#e0bd68" opacity=".9"><circle cx="408" cy="205" r="7"/><circle cx="792" cy="205" r="7"/><circle cx="600" cy="132" r="7"/></g>
+<path d="M0 487c165-37 260 34 415 0 134-30 231-17 355 5 152 28 277-39 430-4v32H0z" fill="#0a241c" opacity=".84"/>
+<path d="M0 490c165-37 260 34 415 0 134-30 231-17 355 5 152 28 277-39 430-4" fill="none" stroke="#c99a2c" stroke-width="3" opacity=".86"/>
+<path d="M0 503c160-28 277 34 432 3 142-28 211-9 349 11 156 23 269-29 419-4" fill="none" stroke="#f3e8ce" stroke-width="1.5" opacity=".5"/>
+<g opacity=".85"><path d="M0 0h210v9H0z" fill="#c99a2c"/><path d="M0 9h210v9H0z" fill="#f4eee0"/><path d="M0 18h210v9H0z" fill="#b42318"/><path d="M990 493h210v9H990z" fill="#c99a2c"/><path d="M990 502h210v9H990z" fill="#f4eee0"/><path d="M990 511h210v9H990z" fill="#b42318"/></g>
+<rect x="12" y="12" width="1176" height="496" rx="20" fill="none" stroke="#f2e3c4" stroke-opacity=".45" stroke-width="2"/>
+</svg>
