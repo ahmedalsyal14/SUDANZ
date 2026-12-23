@@ -92,12 +92,15 @@ body.dark .scores-feed{background:#13181e;border-color:#ffffff30}
 @media(max-width:760px){.scores{grid-template-columns:minmax(0,1fr);padding:14px 13px 8px;gap:9px;margin-bottom:24px}.scores-header,.scores-feed,.scores-foot{grid-column:1;grid-row:auto}.scores-header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 6px;align-items:center}.scores-kicker{grid-column:1/-1}.scores h2{grid-column:1}.scores-desc{grid-column:1/-1;grid-row:3;font-size:13px}.scores-status{grid-column:2;grid-row:2;margin:0;font-size:11px}.scores-feed iframe{height:222px}.scores-foot{flex-direction:row;flex-wrap:wrap;justify-content:space-between;gap:0 10px;font-size:12px}.scores-foot a{gap:4px}.scores-pitch{width:260px}}
 @media(max-width:370px){.topbar .scores-nav{display:none}.scores-foot{justify-content:flex-start}.scores h2{font-size:26px}}
 </style>
+<link rel="stylesheet" href="interaction.css">
+<script src="interaction.js" defer></script>
 </head>
 <body>
 <header class="topbar"><div class="topbar-in">
 <a class="logo" href="#">سودانز</a>
 <nav aria-label="التنقل الرئيسي">
 <a href="#news">الأخبار</a><a class="scores-nav" href="#scores">المباريات</a><a href="#analysis">قراءة وتفسير</a><a href="#latest">أرشيف المقالات</a><a href="#sections">المحاور الستة</a>
+<a href="support.html">راسلنا</a>
 </nav>
 <button type="button" class="toggle" aria-pressed="false" onclick="this.setAttribute('aria-pressed', document.body.classList.toggle('dark'))">الوضع الليلي</button>
 </div></header>
@@ -136,6 +139,7 @@ body.dark .scores-feed{background:#13181e;border-color:#ffffff30}
 <p class="eyebrow">العدد اليومي · <time datetime="2026-12-23">الأربعاء ٢٣ ديسمبر ٢٠٢٦</time></p>
 <h2 class="sec news-title" id="news-title">أحدث الأخبار</h2>
 <p class="sec-sub">أخبار السودان من زاوية الناس: النزوح، الخدمات، وتكاليف المعيشة.</p>
+<p class="sx-kudos-note">تفاعلات الأخبار تُحتسب عبر <a href="https://reactioncount.com/privacy/" style="text-decoration:underline">Reaction Count</a> من دون حساب للزائر.</p>
 <div class="grid news-grid">
 <article class="card" id="displacement-aid">
 <div class="kicker" style="color:var(--label)"><a href="#axis-rights">حقوق الإنسان ورصد الانتهاكات</a> · نزوح وإغاثة</div>
@@ -260,7 +264,8 @@ body.dark .scores-feed{background:#13181e;border-color:#ffffff30}
 <footer>
 <div class="logo">سودانز</div>
 <p>الشأن السوداني بعيون المواطن — كل خبر له مصدر، وكل رقم له سند.<br>سودانز © 2026</p>
-<div class="footer-links"><a href="#policy">المبدأ التحريري</a><a href="#about">من نحن</a></div>
+<div class="footer-links"><a href="#policy">المبدأ التحريري</a><a href="#about">من نحن</a><a href="support.html">راسلنا أو بلّغ عن موضوع</a></div>
 </footer>
 </body>
 </html>
+
