@@ -91,23 +91,13 @@ body.dark .scores-feed{background:#13181e;border-color:#ffffff30}
 .scores-foot a:focus-visible{outline-color:#bce4cb}
 @media(max-width:760px){.scores{grid-template-columns:minmax(0,1fr);padding:14px 13px 8px;gap:9px;margin-bottom:24px}.scores-header,.scores-feed,.scores-foot{grid-column:1;grid-row:auto}.scores-header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 6px;align-items:center}.scores-kicker{grid-column:1/-1}.scores h2{grid-column:1}.scores-desc{grid-column:1/-1;grid-row:3;font-size:13px}.scores-status{grid-column:2;grid-row:2;margin:0;font-size:11px}.scores-feed iframe{height:222px}.scores-foot{flex-direction:row;flex-wrap:wrap;justify-content:space-between;gap:0 10px;font-size:12px}.scores-foot a{gap:4px}.scores-pitch{width:260px}}
 @media(max-width:370px){.topbar .scores-nav{display:none}.scores-foot{justify-content:flex-start}.scores h2{font-size:26px}}
-
-/* Editorial tracks */
-.tracks-nav{margin:0 0 18px;font-size:15px;gap:8px 10px;display:flex}
-.tracks-nav a{min-height:44px;padding:4px 13px;display:inline-flex;align-items:center;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--link);line-height:1.4}
-.tracks-nav a:hover{border-color:var(--link);color:var(--link)}
-.tracks-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-.track-link{display:inline-flex;align-items:center;min-height:44px;color:var(--link);text-decoration:underline;text-underline-offset:3px;margin-top:4px;font-weight:600}
-@media(max-width:760px){.tracks-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tracks-nav{font-size:14px}.tracks-nav a{padding-inline:10px}}
-@media(max-width:460px){.topbar nav{column-gap:10px;font-size:13px}}
-@media(max-width:490px){.tracks-grid{grid-template-columns:1fr}.tracks-grid .card{padding:18px}}
 </style>
 </head>
 <body>
 <header class="topbar"><div class="topbar-in">
 <a class="logo" href="#">سودانز</a>
 <nav aria-label="التنقل الرئيسي">
-<a href="#news">الأخبار</a><a class="scores-nav" href="#scores">المباريات</a><a href="#analysis">قراءة وتفسير</a><a href="#latest">أرشيف المقالات</a><a href="#sections">الأقسام</a>
+<a href="#news">الأخبار</a><a class="scores-nav" href="#scores">المباريات</a><a href="#analysis">قراءة وتفسير</a><a href="#latest">أرشيف المقالات</a><a href="#sections">المحاور الستة</a>
 </nav>
 <button type="button" class="toggle" aria-pressed="false" onclick="this.setAttribute('aria-pressed', document.body.classList.toggle('dark'))">الوضع الليلي</button>
 </div></header>
@@ -148,21 +138,21 @@ body.dark .scores-feed{background:#13181e;border-color:#ffffff30}
 <p class="sec-sub">أخبار السودان من زاوية الناس: النزوح، الخدمات، وتكاليف المعيشة.</p>
 <div class="grid news-grid">
 <article class="card" id="displacement-aid">
-<div class="kicker" style="color:var(--label)">خبر · نزوح وإغاثة</div>
+<div class="kicker" style="color:var(--label)"><a href="#axis-rights">حقوق الإنسان ورصد الانتهاكات</a> · نزوح وإغاثة</div>
 <h3>النزوح يتسع والإغاثة تتراجع</h3>
 <p>عرضت الجزيرة نت اليوم بيانات أممية: نحو 8.7 ملايين نازح داخلياً حتى 26 نوفمبر، مقابل عودة قرابة 5.5 ملايين إلى مناطقهم الأصلية. وفي النيل الأزرق تجاوز النازحون 257 ألفاً منذ أكتوبر بزيادة 25% خلال شهر، بحسب المنظمة الدولية للهجرة كما نقلت الجزيرة، بينما قدّرت مفوضية العون الإنساني بالإقليم العدد بنحو 400 ألف أسرة؛ الرقمان منسوبان لجهتيهما ولا نحسم بينهما.</p>
 <p>وفي أم درمان تجاوز الوافدون الجدد 174 ألفاً وفق منظمة الهجرة الدولية، وكثير منهم يعيش دون مساعدات تغطي الاحتياجات الأساسية.</p>
 <div class="source-links"><span>المصدر:</span><a href="https://www.ajnet.me/news/2026/12/23/%d8%a7%d9%84%d9%85%d8%b9%d8%a7%d8%b1%d9%83-%d8%aa%d8%aa%d9%88%d8%b3%d8%b9-%d9%88%d8%a7%d9%84%d8%a5%d8%ba%d8%a7%d8%ab%d8%a9-%d8%aa%d8%aa%d8%b1%d8%a7%d8%ac%d8%b9-%d9%85%d8%a3%d8%b3%d8%a7%d8%a9">الجزيرة نت، ٢٣ ديسمبر</a></div>
 </article>
 <article class="card g" id="khartoum-gas">
-<div class="kicker" style="color:var(--label)">خبر · معيشة · الخرطوم</div>
+<div class="kicker" style="color:var(--label)"><a href="#axis-economy">الاقتصاد والمواطن يدفع الفاتورة</a> · معيشة · الخرطوم</div>
 <h3>أسطوانة الغاز: شهر ونصف من البحث و310 آلاف جنيه</h3>
 <p>رصدت الترا سودان أمس أزمة غاز طهي في الخرطوم: مواطنة في الثورة 59 قالت إنها حصلت على أسطوانة بعد أكثر من شهر ونصف ودفعت 310 آلاف جنيه، بزيادة نحو 150 ألفاً عن السعر الرسمي في المراكز.</p>
 <p>ومواطن في أبو سعد بأم درمان قال إنه بلا أسطوانة منذ أكثر من شهرين ويشتري فحماً بأكثر من 20 ألف جنيه يومياً لأسرته. هذه شهادات من رصد صحفي، لا متوسط سعر للعاصمة كلها.</p>
 <div class="source-links"><span>المصدر:</span><a href="https://ultrasudan.ultrasawt.com/%D8%A3%D8%B2%D9%85%D8%A9-%D8%BA%D8%A7%D8%B2-%D8%B7%D9%87%D9%8A-%D8%AD%D8%A7%D8%AF%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%AE%D8%B1%D8%B7%D9%88%D9%85-%D8%AA%D8%AF%D9%81%D8%B9-%D8%A7%D9%84%D8%B3%D9%83%D8%A7%D9%86-%D8%A5%D9%84%D9%89-%D8%A7%D9%84%D8%AD%D8%B7%D8%A8-%D9%88%D8%A7%D9%84%D9%81%D8%AD%D9%85/%D8%B9%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%AF%D9%8A%D9%86-%D9%85%D8%B6%D9%88%D9%8A/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1">الترا سودان، ٢٢ ديسمبر</a></div>
 </article>
 <article class="card" id="khartoum-transformers" style="grid-column:1/-1">
-<div class="kicker" style="color:var(--label)">خبر · خدمات · الخرطوم</div>
+<div class="kicker" style="color:var(--label)"><a href="#axis-politics">السياسة والشأن السوداني</a> · خدمات · الخرطوم</div>
 <h3>محولات الخرطوم: توجيه بالإسراع، والسؤال عن الجدول</h3>
 <p>وجّه والي الخرطوم أمس بالإسراع في تركيب المحولات المتبقية لإنارة الأحياء السكنية، بخطة تخصّص 80% منها للقطاع السكني و20% للمرافق العامة، بحسب سونا. الخبر الرسمي لا يذكر عدد المحولات المتبقية ولا موعداً لاكتمال التركيب؛ وهذان الرقمان هما ما يهم العائد إلى بيته، وسنتابعهما.</p>
 <div class="source-links"><span>المصدر:</span><a href="https://www.sudanakhbar.com/1893353">سونا عبر أخبار السودان، ٢٢ ديسمبر</a></div>
@@ -199,7 +189,7 @@ body.dark .scores-feed{background:#13181e;border-color:#ffffff30}
 <h2 class="sec" id="latest">أرشيف المقالات</h2>
 <p class="sec-sub">مقالات منشورة على صفحة الكاتب، تُقرأ كاملة من مصدرها.</p>
 
-<article class="featured" id="archive-citizen">
+<article class="featured">
 <div class="art"><span>«هل بقي في السودان مكان آمن فعلاً؟»</span></div>
 <div class="body">
 <div class="kicker">المواطن يدفع الفاتورة</div>
@@ -222,8 +212,8 @@ body.dark .scores-feed{background:#13181e;border-color:#ffffff30}
 <p>نشرات الأخبار تتحدث عن العمليات والوزارات والعقوبات، والمواطن يسمعها بطريقة أخرى: بيت تُرك، ودواء غلا، وراتب يخسر قيمته. أرقام النزوح وسعر الصرف والوقود كما وثّقتها مصادرها في حينها.</p>
 <a class="btn" href="https://facebook.com/1572593222/posts/pfbid026yKa6vuk82BSGwLqnSQyZCwf7QoYBDGuun3UXXcfdkgm4vH3ShKnRH5ZvYLPrG37l/" target="_blank" rel="noopener">اقرأ المقال كاملاً</a>
 </article>
-<article class="card g" id="archive-technology">
-<div class="kicker">التقنية</div>
+<article class="card g">
+<div class="kicker">مال وتقنية وكرة</div>
 <h3>جرّبت مساعداً شخصياً ذكياً على هاتفي</h3>
 <p class="meta">17 ديسمبر 2026</p>
 <p>تجربة عملية مع تطبيق Instinct للمساعد الشخصي على آيفون: ما الذي يستطيع فعله، وحدود التجربة كما هي دون مبالغة.</p>
@@ -231,49 +221,16 @@ body.dark .scores-feed{background:#13181e;border-color:#ffffff30}
 </article>
 </div>
 
-<section aria-labelledby="sections">
-<h2 class="sec" id="sections">محاور سودانز</h2>
-<p class="sec-sub">ستة محاور لمتابعة الشأن السوداني وأثره على حياة الناس.</p>
-<nav class="tracks-nav" aria-label="المحاور التحريرية">
-<a href="#citizen-cost">المواطن يدفع الفاتورة</a>
-<a href="#politics-by-numbers">السياسة بالأرقام</a>
-<a href="#technology">التقنية</a>
-<a href="#sports">الرياضة</a>
-<a href="#economy">الاقتصاد</a>
-<a href="#war-crimes-documentation">التوثيق لجرائم الحرب</a>
-</nav>
-<div class="grid tracks-grid">
-<section class="card" id="citizen-cost" aria-labelledby="citizen-cost-title">
-<h3 id="citizen-cost-title">المواطن يدفع الفاتورة</h3>
-<p>أثر الحرب على الأسعار والمعيشة والخدمات، كما يلمسه الناس في يومهم.</p>
-<a class="track-link" href="#archive-citizen">اقرأ من الأرشيف</a>
-</section>
-<section class="card r" id="politics-by-numbers" aria-labelledby="politics-by-numbers-title">
-<h3 id="politics-by-numbers-title">السياسة بالأرقام</h3>
-<p>قراءة في القرارات العامة والموازنات، مع توضيح مصدر كل رقم وما يعنيه للناس.</p>
-</section>
-<section class="card g" id="technology" aria-labelledby="technology-title">
-<h3 id="technology-title">التقنية</h3>
-<p>أخبار الاتصالات والخدمات الرقمية، وتجارب عملية مع أدوات التقنية والذكاء الاصطناعي.</p>
-<a class="track-link" href="#archive-technology">تجربة تقنية من الأرشيف</a>
-</section>
-<section class="card" id="sports" aria-labelledby="sports-title">
-<h3 id="sports-title">الرياضة</h3>
-<p>أخبار الكرة السودانية والمنتخبات والأندية، ونتائج المباريات.</p>
-<a class="track-link" href="#scores">تابع المباريات الآن</a>
-</section>
-<section class="card g" id="economy" aria-labelledby="economy-title">
-<h3 id="economy-title">الاقتصاد</h3>
-<p>متابعة الجنيه والأسعار والأسواق وأثرها على معيشة الناس.</p>
-<a class="track-link" href="#numbers">اطّلع على رصد الأسعار</a>
-</section>
-<section class="card r" id="war-crimes-documentation" aria-labelledby="war-crimes-documentation-title">
-<h3 id="war-crimes-documentation-title">التوثيق لجرائم الحرب</h3>
-<p>متابعة التقارير الموثّقة عن الانتهاكات بحق المدنيين في السودان، مع التمييز بين الادعاءات والنتائج المثبتة.</p>
-<a class="track-link" href="#policy">اقرأ المبدأ التحريري</a>
-</section>
+<h2 class="sec" id="sections">المحاور الستة</h2>
+<p class="sec-sub">ستة محاور ثابتة، بزاوية واحدة: أثر كل حدث على المواطن. كل خبر في سودانز مرتبط بمحوره.</p>
+<div class="grid">
+<section class="card" id="axis-politics"><h3>السياسة والشأن السوداني</h3><p>قرارات الحكم والحرب والسلام والخدمات، كما تصل إلى حياة الناس.</p></section>
+<section class="card r" id="axis-economy"><h3>الاقتصاد والمواطن يدفع الفاتورة</h3><p>السياسة بالأرقام: سعر الصرف والأسعار والوقود والمعيشة، بسند كل رقم.</p></section>
+<section class="card g" id="axis-world"><h3>السودان والعالم</h3><p>أبرز ما يصدر عن العالم في الشأن السوداني وأثره على المواطن.</p></section>
+<section class="card" id="axis-rights"><h3>حقوق الإنسان ورصد الانتهاكات</h3><p>توثيق الانتهاكات بتاريخها ومكانها ومصدرها وحالة تحققها، مرجعاً للحقوق.</p></section>
+<section class="card r" id="axis-tech"><h3>مال وتقنية</h3><p>موضوعات عملية من المحاسبة والمال والتقنية والذكاء الاصطناعي.</p></section>
+<section class="card g" id="axis-sports"><h3>رياضة وكرة</h3><p>كرة القدم السودانية وما يهم الجمهور السوداني من رياضة.</p></section>
 </div>
-</section>
 
 <section class="policy" id="policy">
 <h2>مبدأنا التحريري</h2>
