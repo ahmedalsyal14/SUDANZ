@@ -1,0 +1,8 @@
+{{ define "main" }}
+<main>
+<section class="hero"><h1>{{ .Title }}</h1><p class="lead">{{ .Description }}</p></section>
+<div class="grid news-grid">
+{{ range .Pages }}{{ partial "card.html" . }}{{ else }}<p>لا محتوى بعد في هذا المحور.</p>{{ end }}
+</div>
+</main>
+{{ end }}

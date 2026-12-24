@@ -1,0 +1,23 @@
+{{ define "main" }}
+<main>
+{{ if .Params.rawpage }}
+{{ .Content }}
+{{ else }}
+<header class="article-head">
+<a class="back" href="/{{ .Section }}/">العودة إلى {{ .Params.axis }}</a>
+<div class="kicker"><a href="/{{ .Section }}/">{{ .Params.axis }}</a>{{ with .Params.tag }} · {{ . }}{{ end }}</div>
+<h1>{{ .Title }}</h1>
+<p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>{{ with .Params.byline }} · {{ . }}{{ end }}</p>
+{{ with .Params.image }}<figure class="article-img"><img src="{{ . }}" alt="{{ $.Params.imagealt }}">{{ with $.Params.imagecaption }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>{{ end }}
+<div class="share">
+<a href="https://wa.me/?text={{ printf "%s %s" .Title .Permalink | urlquery }}" target="_blank" rel="noopener">شارك واتساب</a>
+<a href="https://www.facebook.com/sharer/sharer.php?u={{ .Permalink | urlquery }}" target="_blank" rel="noopener">شارك فيسبوك</a>
+</div>
+</header>
+<article class="article-copy">
+{{ .Content }}
+</article>
+{{ partial "interaction.html" . }}
+{{ end }}
+</main>
+{{ end }}
