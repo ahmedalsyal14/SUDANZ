@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>راسلنا أو بلّغ عن موضوع | سودانز</title>
+<meta name="description" content="تواصل مع سودانز، أرسل ملاحظة أو بلّغ عن خطأ في موضوع منشور.">
+<link rel="canonical" href="https://sudanz.site/support.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="interaction.css">
+<script src="interaction.js" defer></script>
+</head>
+<body class="support-page">
+<header class="sx-top"><div class="sx-top-inner"><a class="sx-logo" href="./">سودانز</a><nav aria-label="التنقل الرئيسي"><a href="./#news">الأخبار</a><a href="./#analysis">قراءة وتفسير</a><a href="support.html" aria-current="page">راسلنا</a></nav></div></header>
+<main class="sx-support-main">
+<section class="sx-support-intro" aria-labelledby="support-heading">
+<p class="sx-kicker">دعم الزوار</p>
+<h1 id="support-heading">راسلنا أو بلّغ عن موضوع</h1>
+<p>عندك ملاحظة أو تصحيح على موضوع نشرناه؟ اختر نوع الرسالة ووضّح لنا التفاصيل.</p>
+</section>
+<form id="sx-support-form" class="sx-panel sx-support-form" action="https://api.web3forms.com/submit" method="post" aria-describedby="sx-privacy">
+<input type="hidden" name="access_key" value="98173f2e-318b-41b4-bfc5-71f32ce98ff9">
+<input type="hidden" name="subject" value="رسالة من نموذج سودانز">
+<input type="hidden" name="from_name" value="SUDANZ | سودانز">
+<input type="checkbox" name="botcheck" hidden tabindex="-1" aria-hidden="true">
+<p class="sx-form-note">الحقول المعلّمة بـ «مطلوب» ضرورية للإرسال.</p>
+<div class="sx-form-grid">
+<label>الاسم <span>اختياري</span><input name="name" maxlength="100" autocomplete="name"></label>
+<label>البريد للرد <span>اختياري</span><input name="email" type="email" dir="ltr" maxlength="254" autocomplete="email"></label>
+<label class="sx-wide">نوع الرسالة <span>مطلوب</span><select name="type" required><option value="تواصل عام">تواصل عام</option><option value="بلاغ أو تصحيح">بلاغ أو تصحيح</option></select></label>
+<label class="sx-wide" id="sx-source-field">رابط الموضوع <span id="sx-source-required">اختياري</span><input name="article_url" id="sx-topic" type="url" dir="ltr" maxlength="400" placeholder="https://sudanz.site/" aria-describedby="sx-topic-help"><small id="sx-topic-help">يُعبّأ تلقائيًا إذا فتحت النموذج من رابط «بلّغ عن الموضوع».</small></label>
+<label class="sx-wide">الرسالة <span>مطلوب</span><textarea name="message" required rows="6" minlength="3" maxlength="3000"></textarea></label>
+</div>
+<p id="sx-privacy" class="sx-note">تُرسَل البيانات التي تدخلها إلى سودانز عبر <a href="https://web3forms.com/privacy" rel="noopener noreferrer">Web3Forms</a> للرد على رسالتك أو مراجعة البلاغ. لا ترسل كلمات مرور أو أرقام هويات أو بيانات حساسة. هذا النموذج ليس قناة طوارئ.</p>
+<p class="sx-note">التحقق من الرسائل الآلية عبر <a href="https://www.hcaptcha.com/privacy" rel="noopener noreferrer">hCaptcha</a>.</p><div class="h-captcha" data-captcha="true" data-lang="ar"></div><script src="https://web3forms.com/client/script.js" async defer></script>
+<button type="submit" class="sx-primary">إرسال الرسالة</button>
+<p class="sx-status" id="sx-status" role="status" aria-live="polite"></p>
+</form>
+</main>
+<footer class="sx-footer"><a href="./">سودانز</a> · الشأن السوداني بعيون المواطن</footer>
+</body>
+</html>
