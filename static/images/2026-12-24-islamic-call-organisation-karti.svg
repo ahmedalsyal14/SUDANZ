@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="t d">
+<title id="t">مبنى مؤسسي وميزان ورسالة</title>
+<desc id="d">رسم رمزي لمبنى مؤسسي بأعمدة وميزان عدالة ورسالة مختومة، بألوان سودانز الخضراء والحمراء والذهبية.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#08291e"/><stop offset=".55" stop-color="#0c5637"/><stop offset="1" stop-color="#3c1b1b"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#d6aa4a" stop-opacity=".28"/><stop offset="1" stop-color="#d6aa4a" stop-opacity="0"/></radialGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4d88b"/><stop offset=".5" stop-color="#c99a2c"/><stop offset="1" stop-color="#f7e4b2"/></linearGradient>
+  <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#f2e4c4" opacity=".16"/></pattern>
+</defs>
+<rect width="1200" height="520" fill="url(#bg)"/>
+<rect width="1200" height="520" fill="url(#dots)"/>
+<ellipse cx="600" cy="250" rx="360" ry="285" fill="url(#glow)"/>
+<g fill="none" stroke="#e7cd85" stroke-opacity=".22" stroke-width="2">
+  <path d="M0 78C200 143 220 23 410 93s245 52 390-5 238-57 400 4"/>
+  <path d="M0 105C184 172 247 58 410 122s264 52 390-6 245-48 400 9"/>
+  <path d="M0 433c184-67 247 47 410-17s264-52 390 6 245 48 400-9"/>
+</g>
+<!-- institutional building -->
+<g fill="none" stroke="url(#metal)" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M330 178 L600 92 L870 178" stroke-width="9"/>
+  <path d="M352 202h496" stroke-width="7"/>
+  <path d="M392 228v168M492 228v168M600 228v168M708 228v168M808 228v168" stroke-width="13"/>
+  <path d="M352 424h496M326 452h548" stroke-width="9"/>
+  <circle cx="600" cy="150" r="17" stroke-width="5"/>
+</g>
+<!-- letter / document in front -->
+<g>
+  <rect x="512" y="300" width="176" height="118" rx="8" fill="#f7efdb" stroke="#c99a2c" stroke-width="4"/>
+  <path d="M512 308 L600 372 L688 308" fill="none" stroke="#b42318" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="600" cy="388" r="17" fill="#b42318" stroke="#f4d88b" stroke-width="3"/>
+</g>
+<!-- balance arms hinting at contested legitimacy -->
+<g fill="none" stroke="#f2e3c4" stroke-opacity=".8" stroke-linecap="round">
+  <path d="M215 150v150M140 185h150" stroke-width="5"/>
+  <path d="M158 187l-34 66m34-66 34 66m80-66-34 66m34-66 34 66" stroke-width="3"/>
+  <path d="M112 253q46 42 92 0M226 253q46 42 92 0" stroke-width="5"/>
+  <path d="M985 150v150M910 185h150" stroke-width="5"/>
+  <path d="M928 187l-34 66m34-66 34 66m80-66-34 66m34-66 34 66" stroke-width="3"/>
+  <path d="M882 253q46 42 92 0M996 253q46 42 92 0" stroke-width="5"/>
+</g>
+<path d="M0 487c165-37 260 34 415 0 134-30 231-17 355 5 152 28 277-39 430-4v32H0z" fill="#0a241c" opacity=".84"/>
+<path d="M0 490c165-37 260 34 415 0 134-30 231-17 355 5 152 28 277-39 430-4" fill="none" stroke="#c99a2c" stroke-width="3" opacity=".86"/>
+<g opacity=".85"><path d="M0 0h210v9H0z" fill="#c99a2c"/><path d="M0 9h210v9H0z" fill="#f4eee0"/><path d="M0 18h210v9H0z" fill="#b42318"/><path d="M990 493h210v9H990z" fill="#c99a2c"/><path d="M990 502h210v9H990z" fill="#f4eee0"/><path d="M990 511h210v9H990z" fill="#b42318"/></g>
+<rect x="12" y="12" width="1176" height="496" rx="20" fill="none" stroke="#f2e3c4" stroke-opacity=".45" stroke-width="2"/>
+</svg>
