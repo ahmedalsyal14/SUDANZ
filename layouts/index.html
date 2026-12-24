@@ -9,12 +9,19 @@
 <main>
 {{ partial "scores.html" . }}
 <section id="news" aria-labelledby="news-title">
-<p class="eyebrow">العدد اليومي · <time datetime="2026-12-23">الأربعاء ٢٣ ديسمبر ٢٠٢٦</time></p>
+{{ $news := (where .Site.RegularPages "Params.kind" "news").ByDate.Reverse }}
+{{ range first 1 $news }}
+{{ $date := time.Format "Monday 2 January 2006" .Date }}
+{{ range $i, $digit := split "٠ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩" " " }}
+  {{ $date = replace $date (string $i) $digit }}
+{{ end }}
+<p class="eyebrow">العدد اليومي · <time datetime="{{ .Date.Format "2006-01-02" }}">{{ $date }}</time></p>
+{{ end }}
 <h2 class="sec news-title" id="news-title">أحدث الأخبار</h2>
 <p class="sec-sub">أخبار السودان من زاوية الناس: النزوح، الخدمات، وتكاليف المعيشة.</p>
 <p class="sx-kudos-note">تفاعلات الأخبار تُحتسب عبر <a href="https://reactioncount.com/privacy/" style="text-decoration:underline">Reaction Count</a> من دون حساب للزائر.</p>
 <div class="grid news-grid">
-{{ range where .Site.RegularPages "Params.kind" "news" }}{{ partial "card.html" . }}{{ end }}
+{{ range $news }}{{ partial "card.html" . }}{{ end }}
 </div>
 </section>
 {{ partial "numbers.html" . }}
