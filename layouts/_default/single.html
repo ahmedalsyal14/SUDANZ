@@ -15,7 +15,8 @@
 </div>
 </header>
 <article class="article-copy">
-{{ .Content }}
+{{ $legacyShare := `<div class="share">\s*<a href="https://wa\.me/\?text=[^"]*"[^>]*>[^<]*</a>\s*<a href="https://www\.facebook\.com/sharer/sharer\.php\?u=[^"]*"[^>]*>[^<]*</a>\s*</div>` }}
+{{ replaceRE $legacyShare "" .Content | safeHTML }}
 </article>
 {{ partial "interaction.html" . }}
 {{ end }}
