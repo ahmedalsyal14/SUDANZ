@@ -1,0 +1,8 @@
+{{ $p := . }}
+<article class="card{{ with $p.Params.cardclass }} {{ . }}{{ end }}"{{ with $p.Params.cardstyle }} style="{{ . }}"{{ end }}>
+{{ with $p.Params.image }}<a class="card-img" href="{{ $p.RelPermalink }}"><img src="{{ . }}" alt="{{ $p.Params.imagealt }}" loading="lazy"></a>{{ end }}
+<div class="kicker" style="color:var(--label)"><a href="/{{ $p.Section }}/">{{ $p.Params.axis }}</a>{{ with $p.Params.tag }} · {{ . }}{{ end }}</div>
+<h3><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
+<p class="meta"><time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "2006-01-02" }}</time>{{ with $p.Params.byline }} · {{ . }}{{ end }}</p>
+{{ $p.Content }}
+</article>

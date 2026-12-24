@@ -1,0 +1,20 @@
+<section class="scores" id="scores" aria-labelledby="scores-title">
+<svg class="scores-pitch" aria-hidden="true" viewBox="0 0 360 216" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="1" width="358" height="214" rx="12"/><path d="M180 1v214M1 53h60v110H1m358-110h-60v110h60M1 80h25v56H1m358-56h-25v56h25"/><circle cx="180" cy="108" r="32"/><circle cx="180" cy="108" r="2"/></svg>
+<div class="scores-header"><p class="scores-kicker"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="m12 8 4 3-1.5 4.5h-5L8 11zm0 0V3m4 8 4.8-1.4m-6.3 5.9 2.9 3.8m-7.9-3.8-2.9 3.8M8 11 3.2 9.6"/></svg>كرة القدم</p><h2 id="scores-title">مباريات الآن</h2><p class="scores-desc">نتائج المباريات الجارية. مرّر داخل القائمة لمشاهدة المزيد.</p></div>
+<div class="scores-feed"><iframe id="scores-frame" title="نتائج المباريات المباشرة من ScoreMondo" src="https://scoremondo.com/widget/frame?type=live&amp;lang=ar&amp;theme=light" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe></div>
+<div class="scores-foot"><a href="https://scoremondo.com/ar/">النتائج من <bdi>ScoreMondo</bdi></a><a href="https://www.fotmob.com/ar">تابع على <bdi>FotMob</bdi><span aria-hidden="true">↗</span></a></div>
+</section>
+<script>
+(() => {
+  const frame = document.getElementById('scores-frame');
+  let theme = 'light';
+  new MutationObserver(() => {
+    const next = document.body.classList.contains('dark') ? 'dark' : 'light';
+    if (theme === next) return;
+    theme = next;
+    const src = new URL(frame.src);
+    src.searchParams.set('theme', theme);
+    frame.src = src.href;
+  }).observe(document.body, {attributes: true, attributeFilter: ['class']});
+})();
+</script>

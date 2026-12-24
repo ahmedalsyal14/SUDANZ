@@ -1,0 +1,110 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}سودانز | الشأن السوداني بعيون المواطن{{ else }}{{ .Title }} | سودانز{{ end }}</title>
+<meta name="description" content="{{ .Description | default .Site.Params.description }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17211b;--muted:#526057;--paper:#f7f3ea;--card:#fffdf8;--green:#0c6b3f;--green2:#0a4d2c;--red:#b42318;--gold:#c99a2c;--line:#e5dcc8;--shadow:0 10px 30px #00000014}
+body.dark{--ink:#eef2ec;--muted:#a9b5ab;--paper:#101612;--card:#182019;--line:#2a352c;--shadow:0 10px 30px #00000055}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,Tahoma,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}
+.topbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1080px;margin:auto;display:flex;align-items:center;gap:18px;padding:10px 18px}
+.logo{font-family:Amiri,serif;font-size:30px;font-weight:700;color:var(--green)}
+body.dark .logo{color:#4cc38a}
+nav{display:flex;gap:16px;margin-inline-start:auto;font-weight:600;font-size:15px;flex-wrap:wrap}
+nav a:hover{color:var(--red)}
+.toggle{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 14px;cursor:pointer;font-family:inherit;font-weight:600}
+.hero{background:linear-gradient(140deg,#072e1c,#0c6b3f 55%,#7a1a12 130%);color:#fff;text-align:center;padding:72px 20px 60px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -10% -70% -10%;height:220px;background:radial-gradient(closest-side,#c99a2c55,transparent);pointer-events:none}
+.badge{display:inline-block;border:1px solid #ffffff77;border-radius:999px;padding:2px 16px;font-size:14px}
+.hero h1{font-family:Amiri,serif;font-size:clamp(56px,11vw,104px);margin:8px 0 0;line-height:1.15}
+.tag{font-size:clamp(19px,3.4vw,27px);margin:2px 0 0;opacity:.95}
+.rule{width:150px;height:6px;margin:26px auto 0;border-radius:99px;background:linear-gradient(90deg,var(--red) 33%,#fff 33% 66%,#111 66%)}
+.hero p.lead{max-width:680px;margin:22px auto 0;opacity:.92}
+main{max-width:1080px;margin:auto;padding:36px 18px 56px}
+h2.sec{font-family:Amiri,serif;font-size:34px;margin:44px 0 6px}
+.sec-sub{color:var(--muted);margin:0 0 20px}
+.featured{display:grid;grid-template-columns:1.2fr .8fr;gap:0;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.featured .art{min-height:280px;background:linear-gradient(150deg,#0a4d2c,#0c6b3f 45%,#c99a2c 115%);display:flex;align-items:flex-end;padding:22px;color:#fff}
+.featured .art span{font-family:Amiri,serif;font-size:26px;line-height:1.5}
+.featured .body{padding:26px}
+.kicker{color:var(--red);font-weight:700;font-size:14px}
+.meta{color:var(--muted);font-size:14px}
+.featured h3,.card h3{margin:6px 0;font-size:24px;line-height:1.5}
+.btn{display:inline-block;margin-top:14px;background:var(--green);color:#fff;padding:8px 22px;border-radius:999px;font-weight:700}
+.btn:hover{background:var(--green2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow);border-top:5px solid var(--green)}
+.card.r{border-top-color:var(--red)}.card.g{border-top-color:var(--gold)}
+.card p{color:var(--muted);margin:4px 0 0}
+.share{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.share a{border:1px solid var(--line);border-radius:999px;padding:3px 16px;font-size:14px;font-weight:600;background:var(--paper)}
+.share a:hover{border-color:var(--green);color:var(--green)}
+.policy{margin-top:48px;background:#17211b;color:#f7f3ea;border-radius:20px;padding:34px;box-shadow:var(--shadow)}
+.policy h2{font-family:Amiri,serif;margin:0 0 8px;font-size:32px;color:#ffd98a}
+.policy ul{margin:10px 0 0;padding-inline-start:22px}
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:8px}
+footer{border-top:1px solid var(--line);text-align:center;color:var(--muted);padding:30px 18px;font-size:15px}
+footer .logo{font-size:26px}
+@media(max-width:760px){.featured{grid-template-columns:1fr}nav{display:none}}
+
+/* SUDANZ: local editorial preview */
+:root{--link:#0a6038;--label:#8a3e24}body.dark{--link:#81ddb1;--label:#f1b38c}
+.topbar-in{column-gap:16px}.topbar nav a,.toggle{min-height:44px;display:inline-flex;align-items:center}.topbar nav a{white-space:nowrap}.topbar nav{gap:16px}
+:focus-visible{outline:2px solid var(--link);outline-offset:4px} html{scroll-padding-top:90px}
+.hero{padding:37px 20px 33px}.hero h1{font-size:clamp(55px,8vw,86px);margin-top:4px}.hero .rule{margin-top:17px}.hero p.lead{margin-top:14px}
+.preview-status{font-size:14px;font-weight:700;margin:0;text-align:center;background:var(--card);padding:5px 12px;border-bottom:1px solid var(--line);color:var(--label)}
+main{padding-top:22px}h2.sec{line-height:1.4}.news-title{margin-top:0!important}.news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.news-grid .card h3,.analysis-card h3{font-size:clamp(20px,3vw,25px)}
+.eyebrow{font-size:14px;font-weight:700;color:var(--label);margin:0 0 2px}.source-links{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:.8rem;font-size:14px;margin-top:10px;color:var(--muted)}
+.source-links a,.number-source{color:var(--link);text-decoration:underline;text-underline-offset:3px;display:inline-block;padding-block:8px;line-height:26px}.source-links a:hover,.number-source:hover{text-decoration-thickness:2px}.news-grid .card>p + p,.analysis-card>p+p{margin-top:.7em}
+.pricebox{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:18px 24px;margin-top:32px}.pricebox .grid{margin-top:8px;grid-template-columns:repeat(3,minmax(0,1fr))}.pricebox .kicker{color:var(--label)}.pricebox .number-source{padding:0}
+.analysis-card p{max-inline-size:81ch}footer .footer-links{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}footer .footer-links a{min-height:44px;display:inline-flex;align-items:center;color:var(--link);text-decoration:underline;text-underline-offset:4px}
+.analysis-card .flow{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.analysis-card .flow span{border-radius:28px;background:var(--paper);border:1px solid var(--line);padding:3px 13px;font-size:14px;font-weight:700}
+@media(max-width:760px){html{scroll-padding-top:112px}.topbar-in{display:grid;grid-template-columns:1fr auto;padding:7px 14px 0;row-gap:0}.logo{font-size:26px}.topbar nav{display:flex;grid-row:2;grid-column:1/-1;justify-content:flex-start;margin:0;row-gap:0;column-gap:16px;font-size:14px}.toggle{min-height:44px;padding-inline:11px;justify-content:center}.hero{padding:26px 16px 28px}.hero p.lead{font-size:15px}.news-grid,.pricebox .grid{grid-template-columns:1fr}.news-grid .card,.analysis-card,.pricebox{padding:18px}main{padding-inline:14px}.news-grid{gap:13px}h2.sec{font-size:30px}.pricebox .grid>div+div{border-top:1px solid var(--line);padding-top:10px}}
+@media(max-width:370px){.topbar nav{column-gap:11px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body{transition:none}}
+
+/* SUDANZ football scores */
+.scores{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.55fr);gap:14px 24px;align-items:start;color:#f8fff9;background:linear-gradient(117deg,#072e20,#0c4b34 63%,#124b2d);border:1px solid #0e5238;border-radius:22px;margin:0 0 30px;padding:23px;overflow:hidden;box-shadow:0 12px 25px #0a332922}
+body.dark .scores{background:linear-gradient(117deg,#0a291f,#103d2c);border-color:#2f624d}
+.scores-pitch{position:absolute;z-index:-1;inset:auto -30px -105px auto;width:350px;max-width:100%;height:auto;color:#b6e7bd;opacity:.15;pointer-events:none;transform:rotate(-13deg)}
+.scores-header{grid-column:1;grid-row:1;align-self:center}
+.scores-kicker{font-size:13px;color:#c6ebd3;font-weight:700;margin:0;display:flex;align-items:center;gap:6px}
+.scores-kicker svg{inline-size:17px;block-size:17px}
+.scores h2{font-size:clamp(29px,4vw,44px);line-height:1.3;margin:4px 0 3px;font-family:Amiri,serif}
+.scores-desc{font-size:15px;color:#d7ede0;margin:0;line-height:1.6}
+.scores-status{display:inline-block;margin-top:12px;color:#ffe8b9;background:#332b175c;border:1px solid #ffdd9e66;border-radius:20px;padding:1px 8px;font-size:12px;font-weight:700}
+.scores-feed{grid-column:2;grid-row:1/span 2;min-width:0;padding:0;background:#f3f6f4;border:1px solid #ffffff54;border-radius:14px;overflow:hidden}
+body.dark .scores-feed{background:#13181e;border-color:#ffffff30}
+.scores-feed iframe{display:block;width:100%;height:263px;border:0}
+.scores-foot{grid-column:1;grid-row:2;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;line-height:1.4;gap:1px;align-self:start;font-size:14px}
+.scores-foot a{display:inline-flex;min-height:44px;align-items:center;gap:6px;color:#e3ffec;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.scores-foot a:focus-visible{outline-color:#bce4cb}
+@media(max-width:760px){.scores{grid-template-columns:minmax(0,1fr);padding:14px 13px 8px;gap:9px;margin-bottom:24px}.scores-header,.scores-feed,.scores-foot{grid-column:1;grid-row:auto}.scores-header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 6px;align-items:center}.scores-kicker{grid-column:1/-1}.scores h2{grid-column:1}.scores-desc{grid-column:1/-1;grid-row:3;font-size:13px}.scores-status{grid-column:2;grid-row:2;margin:0;font-size:11px}.scores-feed iframe{height:222px}.scores-foot{flex-direction:row;flex-wrap:wrap;justify-content:space-between;gap:0 10px;font-size:12px}.scores-foot a{gap:4px}.scores-pitch{width:260px}}
+@media(max-width:370px){.topbar .scores-nav{display:none}.scores-foot{justify-content:flex-start}.scores h2{font-size:26px}}
+
+/* article page styles carried from rasha-awad-opinion.html */
+
+:root{--ink:#17211b;--muted:#526057;--paper:#f7f3ea;--card:#fffdf8;--green:#0c6b3f;--green2:#0a4d2c;--red:#b42318;--gold:#c99a2c;--line:#e5dcc8;--shadow:0 10px 30px #00000014;--link:#0a6038;--label:#8a3e24}
+body.dark{--ink:#eef2ec;--muted:#a9b5ab;--paper:#101612;--card:#182019;--line:#2a352c;--shadow:0 10px 30px #00000055;--link:#81ddb1;--label:#f1b38c}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,Tahoma,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}.topbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1080px;margin:auto;display:flex;align-items:center;gap:18px;padding:10px 18px}.logo{font-family:Amiri,serif;font-size:30px;font-weight:700;color:var(--green)}body.dark .logo{color:#4cc38a}
+nav{display:flex;gap:16px;margin-inline-start:auto;font-weight:600;font-size:15px;flex-wrap:wrap}nav a:hover{color:var(--red)}
+nav a,.toggle{min-height:44px;display:inline-flex;align-items:center}.toggle{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 14px;cursor:pointer;font-family:inherit;font-weight:600}
+:focus-visible{outline:2px solid var(--link);outline-offset:4px}.art{width:100%;background:#092e22;overflow:hidden}.art img{display:block;width:100%;height:auto;max-height:480px;object-fit:cover}
+main{max-width:980px;margin:0 auto;padding:0 18px 64px}.article-head{position:relative;margin:-54px auto 0;max-width:900px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,5vw,54px);box-shadow:var(--shadow)}
+.back{font-weight:700;color:var(--link);text-decoration:underline;text-underline-offset:4px}.kicker{color:var(--label);font-weight:700;font-size:15px;margin:22px 0 4px}.article-head h1{font-family:Amiri,serif;font-size:clamp(34px,6vw,58px);line-height:1.45;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.byline{font-size:18px;font-weight:700;margin:14px 0 0;color:var(--muted);white-space:pre-wrap}
+.article-copy{max-width:78ch;margin:42px auto 0;font-size:clamp(18px,2.2vw,21px);line-height:2.15;overflow-wrap:anywhere}.article-copy p{white-space:pre-wrap;margin:0}.article-copy p+p{margin-top:1.35em}
+footer{border-top:1px solid var(--line);text-align:center;color:var(--muted);padding:30px 18px;font-size:15px}footer .logo{font-size:26px}.footer-links{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}.footer-links a{min-height:44px;display:inline-flex;align-items:center;color:var(--link);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){html{scroll-padding-top:112px}.topbar-in{display:grid;grid-template-columns:1fr auto;padding:7px 14px 0;row-gap:0}.logo{font-size:26px}.topbar nav{display:flex;grid-row:2;grid-column:1/-1;justify-content:flex-start;margin:0;row-gap:0;column-gap:16px;font-size:14px}.toggle{min-height:44px;padding-inline:11px;justify-content:center}.art img{min-height:205px;object-fit:cover}.article-head{margin:-26px 0 0;border-radius:18px;padding:22px 18px}.article-head h1{font-size:clamp(31px,9vw,43px)}.article-copy{margin-top:28px;font-size:18px;line-height:2.05}main{padding-inline:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body{transition:none}}
+
+.card-img{display:block;margin:-24px -24px 14px;border-radius:13px 13px 0 0;overflow:hidden}.card-img img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.article-img{margin:18px 0 6px}.article-img img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px}.article-img figcaption{color:var(--muted);font-size:13px;margin-top:6px}.share{display:flex;gap:14px;margin-top:14px;font-weight:700}.share a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
+</style>
+<link rel="stylesheet" href="/interaction.css">
+<script src="/interaction.js" defer></script>
