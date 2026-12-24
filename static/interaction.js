@@ -19,7 +19,7 @@
   };
   const reportLink = (topic) => {
     const link = node('a', 'sx-report', 'بلّغ عن الموضوع');
-    link.href = `support.html?${new URLSearchParams({topic})}`;
+    link.href = `/support.html?${new URLSearchParams({topic})}`;
     return link;
   };
   const addVotes = (where, topic, key) => {

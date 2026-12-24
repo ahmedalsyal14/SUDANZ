@@ -1,8 +1,21 @@
 {{ $p := . }}
-<article class="card{{ with $p.Params.cardclass }} {{ . }}{{ end }}"{{ with $p.Params.cardstyle }} style="{{ . }}"{{ end }}>
+{{ $id := "" }}
+{{ if and (eq $p.Params.kind "news") $p.File }}
+  {{ $slug := $p.File.ContentBaseName }}
+  {{/* Preserve the original anchors and reaction keys for pre-Hugo news. */}}
+  {{ $legacyIDs := dict "economy/khartoum-gas.md" "khartoum-gas" "politics/khartoum-transformers.md" "khartoum-transformers" "rights/displacement-aid.md" "displacement-aid" }}
+  {{ $id = index $legacyIDs $p.File.Path | default (printf "news-%s-%s" (replaceRE "[^a-z0-9_-]+" "-" (lower $slug) | truncate 77 "") (substr (sha256 $p.File.Path) 0 12)) }}
+{{ end }}
+<article class="card{{ with $p.Params.cardclass }} {{ . }}{{ end }}"{{ with $id }} id="{{ . }}"{{ end }}{{ with $p.Params.cardstyle }} style="{{ . }}"{{ end }}>
 {{ with $p.Params.image }}<a class="card-img" href="{{ $p.RelPermalink }}"><img src="{{ . }}" alt="{{ $p.Params.imagealt }}" loading="lazy"></a>{{ end }}
 <div class="kicker" style="color:var(--label)"><a href="/{{ $p.Section }}/">{{ $p.Params.axis }}</a>{{ with $p.Params.tag }} · {{ . }}{{ end }}</div>
 <h3><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
 <p class="meta"><time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "2006-01-02" }}</time>{{ with $p.Params.byline }} · {{ . }}{{ end }}</p>
-{{ $p.Content }}
+{{/* Replace the imported share-only block; article copy and source links stay intact. */}}
+{{ $legacyShare := `<div class="share">\s*<a href="https://wa\.me/\?text=[^"]*"[^>]*>[^<]*</a>\s*<a href="https://www\.facebook\.com/sharer/sharer\.php\?u=[^"]*"[^>]*>[^<]*</a>\s*</div>` }}
+{{ replaceRE $legacyShare "" $p.Content | safeHTML }}
+<div class="share">
+<a href="https://wa.me/?text={{ printf "%s %s" $p.Title $p.Permalink | urlquery }}" target="_blank" rel="noopener">شارك واتساب</a>
+<a href="https://www.facebook.com/sharer/sharer.php?u={{ $p.Permalink | urlquery }}" target="_blank" rel="noopener">شارك فيسبوك</a>
+</div>
 </article>
