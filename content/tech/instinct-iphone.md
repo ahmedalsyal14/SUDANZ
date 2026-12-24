@@ -9,4 +9,3 @@ kind: "archive"
 tag: "أرشيف المقالات"
 ---
 <p>تجربة عملية مع تطبيق Instinct للمساعد الشخصي على آيفون: ما الذي يستطيع فعله، وحدود التجربة كما هي دون مبالغة.</p>
-<a class="btn" href="https://facebook.com/ahmedalsyal22" target="_blank" rel="noopener">تابع على فيسبوك</a>
