@@ -1,15 +1,49 @@
-# سودانز — نسخة Hugo التجريبية
+<p align="center">
+  <a href="https://sudanz.site/"><img src=".github/sudanz-banner.png" alt="سودانز | الشأن السوداني بعيون المواطن" width="960"></a>
+</p>
 
-نسخة تجريبية محلية من موقع سودانز بمولّد Hugo، لم تُنشر ولم تمسّ الموقع الحي.
+<p align="center">
+  <a href="https://sudanz.site/"><img src=".github/sudanz-badge-website.png" alt="زيارة موقع سودانز" width="115" height="32"></a>
+  <a href="https://gohugo.io/"><img src=".github/sudanz-badge-hugo.png" alt="مبني باستخدام Hugo" width="71" height="32"></a>
+  <a href="https://pages.github.com/"><img src=".github/sudanz-badge-pages.png" alt="منشور على GitHub Pages" width="132" height="32"></a>
+</p>
 
-## المعاينة
+<div dir="rtl" lang="ar">
+
+<h2>عن سودانز</h2>
+<p><strong>سودانز</strong> منصة إخبارية سودانية مستقلة تتابع أثر الحرب والسياسة والاقتصاد على حياة الناس اليومية. يضم الموقع أخبارًا يومية مرتبطة بمصادرها، ومواد تشرح خلفياتها، وأرشيفًا للمقالات.</p>
+
+<h2>أقسام الموقع</h2>
+<ul>
+  <li><a href="https://sudanz.site/politics/">السياسة والشأن السوداني</a></li>
+  <li><a href="https://sudanz.site/economy/">الاقتصاد والمواطن يدفع الفاتورة</a></li>
+  <li><a href="https://sudanz.site/world/">السودان والعالم</a></li>
+  <li><a href="https://sudanz.site/rights/">حقوق الإنسان ورصد الانتهاكات</a></li>
+  <li><a href="https://sudanz.site/tech/">مال وتقنية</a></li>
+  <li><a href="https://sudanz.site/sports/">رياضة وكرة</a></li>
+</ul>
+
+<h2>التفاعل والتواصل</h2>
+<ul>
+  <li>تفاعلات وتعليقات على الأخبار والمقالات.</li>
+  <li><a href="https://sudanz.site/support.html">نموذج التواصل والبلاغات</a> لإرسال الملاحظات وطلب التصحيح.</li>
+  <li><strong>أندرويد:</strong> جُهّز تطبيق تجريبي يعرض الموقع. ملف التطبيق التجريبي غير منشور في هذا المستودع.</li>
+</ul>
+
+<h2>عن هذا المستودع</h2>
+<p>يُبنى الموقع باستخدام <a href="https://gohugo.io/">Hugo</a>، ويُنشَر إلى <a href="https://pages.github.com/">GitHub Pages</a> عبر <a href=".github/workflows/hugo-pages.yml">مسار النشر في GitHub Actions</a>. المقالات في <a href="content/">content</a>، والقوالب في <a href="layouts/">layouts</a>، والملفات الثابتة في <a href="static/">static</a>.</p>
+<p>للمعاينة المحلية، بعد تثبيت <bdi>Hugo Extended 0.173.0</bdi>، شغّل الأمر التالي من جذر المستودع وافتح <a href="http://localhost:1313/" dir="ltr">http://localhost:1313/</a>.</p>
+
+</div>
+
 ```sh
-~/workspace/tools/hugo server --source ~/workspace/sudanz-hugo
+hugo server
 ```
-ثم افتح http://localhost:1313/
 
-## البنية
-- `content/<axis>/` ملف لكل خبر/مقال، والمحاور الستة أقسام: politics, economy, world, rights, tech, sports
-- `layouts/` القوالب بنفس هوية الموقع الحالي
-- `static/` interaction.js/css وsupport.html والصور كما هي من المستودع الحالي
-- `.github/workflows/hugo-pages.yml` جاهز للنشر على GitHub Pages عند اعتماد التبديل (غير مفعّل)
+<p dir="rtl" lang="ar">تجد خطوات إضافة الأخبار ونشرها في <a href="PUBLISHING-HUGO.md">دليل النشر</a>.</p>
+
+## English
+
+**SudanZ** is an independent Arabic-language news site covering Sudan through the lives of its citizens. It publishes sourced news and explainers across politics, economy, world affairs, human rights, finance and technology, and sports. The site is built with Hugo and deployed to GitHub Pages.
+
+[Visit SudanZ](https://sudanz.site/) · [Send feedback or request a correction](https://sudanz.site/support.html)
