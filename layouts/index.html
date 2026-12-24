@@ -1,0 +1,40 @@
+{{ define "main" }}
+<section class="hero">
+<span class="badge">منصة مستقلة</span>
+<h1>سودانز</h1>
+<p class="tag">الشأن السوداني بعيون المواطن</p>
+<div class="rule" aria-hidden="true"></div>
+<p class="lead">نتابع أثر الحرب والسياسة والاقتصاد على حياة الناس اليومية: الأسعار، الدواء، الوقود، والخدمات. كل خبر له مصدر، وكل رقم له سند.</p>
+</section>
+<main>
+{{ partial "scores.html" . }}
+<section id="news" aria-labelledby="news-title">
+<p class="eyebrow">العدد اليومي · <time datetime="2026-12-23">الأربعاء ٢٣ ديسمبر ٢٠٢٦</time></p>
+<h2 class="sec news-title" id="news-title">أحدث الأخبار</h2>
+<p class="sec-sub">أخبار السودان من زاوية الناس: النزوح، الخدمات، وتكاليف المعيشة.</p>
+<p class="sx-kudos-note">تفاعلات الأخبار تُحتسب عبر <a href="https://reactioncount.com/privacy/" style="text-decoration:underline">Reaction Count</a> من دون حساب للزائر.</p>
+<div class="grid news-grid">
+{{ range where .Site.RegularPages "Params.kind" "news" }}{{ partial "card.html" . }}{{ end }}
+</div>
+</section>
+{{ partial "numbers.html" . }}
+<section aria-labelledby="analysis">
+<h2 class="sec" id="analysis">قراءة وتفسير</h2>
+<div class="grid news-grid">{{ range where .Site.RegularPages "Params.kind" "analysis" }}{{ partial "card.html" . }}{{ end }}</div>
+</section>
+<h2 class="sec" id="latest">أرشيف المقالات</h2>
+<p class="sec-sub">مقالات منشورة على صفحة الكاتب، تُقرأ كاملة من مصدرها.</p>
+<div class="grid news-grid">{{ range where .Site.RegularPages "Params.kind" "archive" }}{{ partial "card.html" . }}{{ end }}</div>
+<h2 class="sec" id="sections">المحاور الستة</h2>
+<p class="sec-sub">ستة محاور ثابتة، بزاوية واحدة: أثر كل حدث على المواطن. كل خبر في سودانز مرتبط بمحوره.</p>
+<div class="grid">
+<section class="card " id="axis-politics"><h3><a href="/politics/">السياسة والشأن السوداني</a></h3><p>قرارات الحكم والحرب والسلام والخدمات، كما تصل إلى حياة الناس.</p></section>
+<section class="card r" id="axis-economy"><h3><a href="/economy/">الاقتصاد والمواطن يدفع الفاتورة</a></h3><p>السياسة بالأرقام: سعر الصرف والأسعار والوقود والمعيشة، بسند كل رقم.</p></section>
+<section class="card g" id="axis-world"><h3><a href="/world/">السودان والعالم</a></h3><p>أبرز ما يصدر عن العالم في الشأن السوداني وأثره على المواطن.</p></section>
+<section class="card " id="axis-rights"><h3><a href="/rights/">حقوق الإنسان ورصد الانتهاكات</a></h3><p>توثيق الانتهاكات بتاريخها ومكانها ومصدرها وحالة تحققها، مرجعاً للحقوق.</p></section>
+<section class="card r" id="axis-tech"><h3><a href="/tech/">مال وتقنية</a></h3><p>موضوعات عملية من المحاسبة والمال والتقنية والذكاء الاصطناعي.</p></section>
+<section class="card g" id="axis-sports"><h3><a href="/sports/">رياضة وكرة</a></h3><p>كرة القدم السودانية وما يهم الجمهور السوداني من رياضة.</p></section>
+</div>
+{{ partial "policy-about.html" . }}
+</main>
+{{ end }}
