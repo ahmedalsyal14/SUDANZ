@@ -1,0 +1,12 @@
+baseURL = "https://sudanz.site/"
+locale = "ar"
+defaultContentLanguage = "ar"
+title = "سودانز | الشأن السوداني بعيون المواطن"
+enableRobotsTXT = true
+[markup.goldmark.renderer]
+  unsafe = true
+[outputs]
+  home = ["HTML", "RSS"]
+[taxonomies]
+[params]
+  description = "الشأن السوداني بعيون المواطن — كل خبر له مصدر، وكل رقم له سند."
