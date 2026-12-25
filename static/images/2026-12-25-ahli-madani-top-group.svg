@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="t d">
+<title id="t">ملعب كرة قدم وأربع كرات</title>
+<desc id="d">تصميم رمزي لملعب كرة قدم ليلاً بألوان سودانز الخضراء والحمراء والذهبية، وأربع كرات مضيئة ترمز لرباعية الأهلي مدني.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#06231a"/><stop offset=".6" stop-color="#0c5637"/><stop offset="1" stop-color="#123d24"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#d6aa4a" stop-opacity=".35"/><stop offset="1" stop-color="#d6aa4a" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<ellipse cx="600" cy="300" rx="480" ry="300" fill="url(#glow)"/>
+<g fill="#f4d88b" opacity=".9"><circle cx="150" cy="90" r="5"/><circle cx="1050" cy="90" r="5"/><circle cx="600" cy="60" r="4"/></g>
+<g stroke="#e7cd85" stroke-width="6" opacity=".85"><path d="M150 110v150M1050 110v150"/><path d="M105 110h90M1005 110h90"/></g>
+<g fill="#fff7dd"><circle cx="120" cy="125" r="10"/><circle cx="150" cy="125" r="10"/><circle cx="180" cy="125" r="10"/><circle cx="1020" cy="125" r="10"/><circle cx="1050" cy="125" r="10"/><circle cx="1080" cy="125" r="10"/></g>
+<path d="M80 675 L330 380 H870 L1120 675 Z" fill="#147a45"/>
+<g fill="none" stroke="#f7f3df" stroke-width="5" opacity=".9">
+<path d="M190 675 L390 430 H810 L1010 675"/>
+<ellipse cx="600" cy="560" rx="150" ry="52"/>
+<path d="M330 380 L870 380"/>
+<rect x="470" y="380" width="260" height="70"/>
+</g>
+<g>
+<circle cx="330" cy="300" r="52" fill="#fffdf4" stroke="#10231a" stroke-width="5"/>
+<circle cx="500" cy="300" r="52" fill="#fffdf4" stroke="#10231a" stroke-width="5"/>
+<circle cx="670" cy="300" r="52" fill="#fffdf4" stroke="#10231a" stroke-width="5"/>
+<circle cx="840" cy="300" r="52" fill="#fffdf4" stroke="#10231a" stroke-width="5"/>
+<g fill="#0c5637"><polygon points="330,278 352,294 344,320 316,320 308,294"/><polygon points="500,278 522,294 514,320 486,320 478,294"/><polygon points="670,278 692,294 684,320 656,320 648,294"/><polygon points="840,278 862,294 854,320 826,320 818,294"/></g>
+</g>
+<rect x="0" y="640" width="1200" height="12" fill="#b3312c"/>
+<rect x="0" y="652" width="1200" height="8" fill="#d6aa4a"/>
+</svg>
