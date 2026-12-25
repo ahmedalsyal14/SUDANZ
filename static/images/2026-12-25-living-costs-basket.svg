@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img">
+<rect width="1200" height="675" fill="#0b3d2e"/>
+<rect y="600" width="1200" height="75" fill="#b91c1c"/>
+<circle cx="1050" cy="110" r="180" fill="#14532d"/>
+<circle cx="120" cy="560" r="150" fill="#14532d"/>
+<g stroke="#fbbf24" stroke-width="14" fill="none" stroke-linecap="round">
+<path d="M430 300 L770 300 L720 410 L480 410 Z" fill="#92400e"/>
+<path d="M480 300 Q600 180 720 300"/>
+<path d="M500 300 L540 410 M600 300 L600 410 M700 300 L660 410"/>
+</g>
+<circle cx="520" cy="270" r="42" fill="#dc2626"/><circle cx="610" cy="245" r="48" fill="#f59e0b"/><circle cx="695" cy="270" r="42" fill="#22c55e"/>
+<path d="M790 390 L880 300 L930 345 L1010 235" stroke="#fbbf24" stroke-width="16" fill="none" stroke-linecap="round"/>
+<path d="M1010 235 L950 240 L1000 290" stroke="#fbbf24" stroke-width="16" fill="none" stroke-linecap="round"/>
+<text x="600" y="470" text-anchor="middle" direction="rtl" font-family="sans-serif" font-size="58" font-weight="bold" fill="#ffffff">سلة الأسرة تتجاوز 1.2 مليون جنيه</text>
+<text x="600" y="535" text-anchor="middle" direction="rtl" font-family="sans-serif" font-size="34" fill="#fbbf24">الاقتصاد والمواطن يدفع الفاتورة</text>
+<text x="600" y="650" text-anchor="middle" direction="rtl" font-family="sans-serif" font-size="30" font-weight="bold" fill="#ffffff">سودانز | الشأن السوداني بعيون المواطن</text>
+</svg>
