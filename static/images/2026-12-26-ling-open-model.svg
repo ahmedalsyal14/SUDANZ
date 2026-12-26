@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img">
+<rect width="1200" height="675" fill="#0b3d2e"/>
+<circle cx="1060" cy="90" r="190" fill="#ffffff" opacity="0.06"/>
+<circle cx="110" cy="560" r="160" fill="#ffffff" opacity="0.06"/>
+<rect width="1200" height="14" fill="#b91c1c"/>
+<rect x="520" y="90" width="160" height="310" rx="26" fill="#111827" stroke="#22c55e" stroke-width="10"/><rect x="545" y="135" width="110" height="200" rx="10" fill="#ecfdf5"/><path d="M450 170 Q490 245 450 320 M750 170 Q710 245 750 320" stroke="#22c55e" stroke-width="13" fill="none" stroke-linecap="round"/>
+<text x="600" y="472" text-anchor="middle" direction="rtl" font-family="Noto Kufi Arabic, Noto Sans Arabic, sans-serif" font-size="52" font-weight="bold" fill="#ffffff">نموذج ذكاء اصطناعي</text><text x="600" y="532" text-anchor="middle" direction="rtl" font-family="Noto Kufi Arabic, Noto Sans Arabic, sans-serif" font-size="52" font-weight="bold" fill="#ffffff">مفتوح المصدر بترخيص حر</text>
+<text x="600" y="588" text-anchor="middle" direction="rtl" font-family="Noto Kufi Arabic, Noto Sans Arabic, sans-serif" font-size="32" fill="#22c55e">مال وتقنية</text>
+<rect y="618" width="1200" height="57" fill="#b91c1c"/>
+<text x="600" y="657" text-anchor="middle" direction="rtl" font-family="Noto Kufi Arabic, Noto Sans Arabic, sans-serif" font-size="28" font-weight="bold" fill="#ffffff">سودانز | الشأن السوداني بعيون المواطن</text>
+</svg>
