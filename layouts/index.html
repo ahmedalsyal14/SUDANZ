@@ -5,6 +5,11 @@
 <p class="tag">الشأن السوداني بعيون المواطن</p>
 <div class="rule" aria-hidden="true"></div>
 <p class="lead">نتابع أثر الحرب والسياسة والاقتصاد على حياة الناس اليومية: الأسعار، الدواء، الوقود، والخدمات. كل خبر له مصدر، وكل رقم له سند.</p>
+<div class="hero-proof" aria-label="مبادئ التغطية">
+  <span><b>٦</b> محاور رئيسية</span>
+  <span><b>مصدر</b> لكل خبر ورقم</span>
+  <span><b>عين المواطن</b> في كل قصة</span>
+</div>
 </section>
 <main>
 {{ partial "scores.html" . }}
@@ -32,7 +37,7 @@
 <h2 class="sec" id="latest">أرشيف المقالات</h2>
 <p class="sec-sub">مقالات منشورة على صفحة الكاتب، تُقرأ كاملة من مصدرها.</p>
 <div class="grid news-grid">{{ range where .Site.RegularPages "Params.kind" "archive" }}{{ partial "card.html" . }}{{ end }}</div>
-<h2 class="sec" id="sections">المحاور الستة</h2>
+<h2 class="sec" id="sections">المحاور</h2>
 <p class="sec-sub">ستة محاور ثابتة، بزاوية واحدة: أثر كل حدث على المواطن. كل خبر في سودانز مرتبط بمحوره.</p>
 <div class="grid">
 <section class="card " id="axis-politics"><h3><a href="/politics/">السياسة والشأن السوداني</a></h3><p>قرارات الحكم والحرب والسلام والخدمات، كما تصل إلى حياة الناس.</p></section>

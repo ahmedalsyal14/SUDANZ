@@ -105,6 +105,59 @@ footer{border-top:1px solid var(--line);text-align:center;color:var(--muted);pad
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body{transition:none}}
 
 .card-img{display:block;margin:-24px -24px 14px;border-radius:13px 13px 0 0;overflow:hidden}.card-img img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.article-img{margin:18px 0 6px}.article-img img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px}.article-img figcaption{color:var(--muted);font-size:13px;margin-top:6px}.share{display:flex;gap:14px;margin-top:14px;font-weight:700}.share a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
+
+/* Editorial homepage identity */
+.topbar{height:72px}
+.topbar-in{max-width:1180px;height:72px}
+.logo{letter-spacing:-1px}
+.topbar nav{gap:22px}
+.topbar nav a{position:relative}
+.topbar nav a::after{content:"";position:absolute;right:0;bottom:7px;width:0;height:2px;background:var(--red);transition:width .2s}
+.topbar nav a:hover::after{width:100%}
+.hero{min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 20px 54px;background:
+  radial-gradient(circle at 85% 20%,rgba(201,154,44,.20),transparent 18%),
+  radial-gradient(circle at 12% 82%,rgba(255,255,255,.08),transparent 20%),
+  linear-gradient(135deg,#06251a 0%,#0b4a32 58%,#1b5a3c 100%)}
+.hero::before{content:"";position:absolute;inset:22px 4.5%;border:1px solid rgba(255,255,255,.12);border-radius:22px;pointer-events:none}
+.hero::after{height:150px;bottom:-105px;background:radial-gradient(closest-side,rgba(201,154,44,.25),transparent)}
+.hero .badge{border-color:rgba(255,255,255,.38);background:rgba(255,255,255,.07);padding:4px 18px}
+.hero h1{font-size:clamp(72px,10vw,112px);line-height:1.02;margin:2px 0 0;text-shadow:0 12px 35px rgba(0,0,0,.16)}
+.hero .tag{font-size:clamp(18px,2.4vw,24px);font-weight:600}
+.hero .rule{width:90px;height:4px;margin-top:18px;background:linear-gradient(90deg,var(--red) 0 33%,#fff 33% 66%,#111 66%)}
+.hero p.lead{max-width:730px;font-size:18px;margin-top:18px;line-height:1.9}
+.hero-proof{display:flex;gap:10px;margin-top:24px;direction:rtl}
+.hero-proof span{display:flex;align-items:center;gap:7px;color:#eaf7ef;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.07);border-radius:999px;padding:7px 14px;font-size:13px}
+.hero-proof b{color:#ffd98a;font-size:14px}
+main{max-width:1180px}
+.news-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.news-grid .card{border-radius:16px;box-shadow:0 12px 30px rgba(20,39,29,.07);transition:transform .22s,box-shadow .22s,border-color .22s}
+.news-grid .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(20,39,29,.12);border-color:#b9c8be}
+.card h3{line-height:1.55}
+.card-img{margin:-24px -24px 16px}
+.eyebrow{letter-spacing:.2px}
+h2.sec{position:relative;display:inline-block;padding-bottom:8px}
+h2.sec::after{content:"";position:absolute;right:0;bottom:0;width:54px;height:3px;border-radius:3px;background:var(--red)}
+.policy{background:linear-gradient(135deg,#17211b,#0d3021);border:1px solid rgba(255,255,255,.06)}
+.policy h2{color:#ffd98a}
+body.dark .hero{background:radial-gradient(circle at 85% 20%,rgba(201,154,44,.14),transparent 18%),linear-gradient(135deg,#06251a,#103d2c)}
+
+@media(max-width:900px){.news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topbar nav{gap:14px}}
+@media(max-width:760px){
+  .topbar,.topbar-in{height:auto}
+  .topbar-in{min-height:68px}
+  .topbar nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;padding:2px 0 8px;scrollbar-width:none}
+  .topbar nav::-webkit-scrollbar{display:none}
+  .topbar nav a{min-width:max-content}
+  .toggle{margin-inline-start:auto}
+  .hero{min-height:390px;padding:46px 16px 42px}
+  .hero::before{inset:14px 10px}
+  .hero h1{font-size:72px}
+  .hero p.lead{font-size:15px;max-width:560px}
+  .hero-proof{width:100%;justify-content:center;flex-wrap:wrap;margin-top:18px}
+  .hero-proof span{padding:5px 10px;font-size:12px}
+  .news-grid{grid-template-columns:1fr}
+  h2.sec{font-size:29px}
+}
 </style>
 <link rel="stylesheet" href="/interaction.css">
 <script src="/interaction.js" defer></script>
