@@ -27,7 +27,7 @@
 <ul>
   <li>تفاعلات وتعليقات على الأخبار والمقالات.</li>
   <li><a href="https://sudanz.site/support.html">نموذج التواصل والبلاغات</a> لإرسال الملاحظات وطلب التصحيح.</li>
-  <li><strong>أندرويد:</strong> جُهّز تطبيق تجريبي يعرض الموقع. <a href="https://github.com/ahmedalsyal14/SUDANZ/releases/tag/android-v0.1.0">تحميل النسخة التجريبية لأندرويد من GitHub</a>.</li>
+  <li><strong>أندرويد:</strong> <a href="https://github.com/ahmedalsyal14/SUDANZ/releases/download/android-v0.2.0-preview/SudanZ-Android-Preview-0.2.0.apk">تحميل معاينة التطبيق 0.2.0</a>، بمعرّف حزمة مستقل لتثبيتها بجانب النسخة السابقة. هذه نسخة تطوير تجريبية ولا تحدّث تثبيت 0.1.0.</li>
 </ul>
 
 <h2>عن هذا المستودع</h2>
