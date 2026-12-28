@@ -1,5 +1,5 @@
 {{ define "main" }}
-<main>
+<main{{ if not .Params.rawpage }} data-pagefind-body{{ end }}>
 {{ if .Params.rawpage }}
 {{ .Content }}
 {{ else }}
@@ -9,7 +9,7 @@
 <h1>{{ .Title }}</h1>
 <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>{{ with .Params.byline }} · {{ . }}{{ end }}</p>
 {{ with .Params.image }}<figure class="article-img"><img src="{{ . }}" alt="{{ $.Params.imagealt }}">{{ with $.Params.imagecaption }}<figcaption>{{ . }}{{ if and $.Params.imagelicenseurl $.Params.imagelicenselabel }} | <a href="{{ $.Params.imagelicenseurl }}">{{ $.Params.imagelicenselabel }}</a>{{ end }}</figcaption>{{ end }}</figure>{{ end }}
-<div class="share">
+<div class="share" data-pagefind-ignore>
 <a href="https://wa.me/?text={{ printf "%s %s" .Title .Permalink | urlquery }}" target="_blank" rel="noopener">شارك واتساب</a>
 <a href="https://www.facebook.com/sharer/sharer.php?u={{ .Permalink | urlquery }}" target="_blank" rel="noopener">شارك فيسبوك</a>
 </div>
@@ -18,7 +18,7 @@
 {{ $legacyShare := `<div class="share">\s*<a href="https://wa\.me/\?text=[^"]*"[^>]*>[^<]*</a>\s*<a href="https://www\.facebook\.com/sharer/sharer\.php\?u=[^"]*"[^>]*>[^<]*</a>\s*</div>` }}
 {{ replaceRE $legacyShare "" .Content | safeHTML }}
 </article>
-{{ partial "interaction.html" . }}
+<div data-pagefind-ignore>{{ partial "interaction.html" . }}</div>
 {{ end }}
 </main>
 {{ end }}
