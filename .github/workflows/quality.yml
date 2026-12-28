@@ -1,0 +1,35 @@
+name: Sudanz quality checks
+on:
+  push:
+    branches: ["main"]
+  schedule:
+    # الاثنين 09:00 بتوقيت الرياض — فحص أسبوعي لروابط المصادر وأداء الموقع الحي
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  links:
+    name: Check source links (lychee)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --config lychee.toml --no-progress './content/**/*.md' './layouts/**/*.html' './static/**/*.html'
+          fail: true
+          jobSummary: true
+  lighthouse:
+    name: Lighthouse (live site)
+    # الأداء يُقاس على الموقع الحي أسبوعياً أو يدوياً، لا مع كل نشر
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Lighthouse CI
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          configPath: ./lighthouserc.json
+          uploadArtifacts: true
+          temporaryPublicStorage: false

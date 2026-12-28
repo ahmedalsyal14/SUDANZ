@@ -20,6 +20,8 @@ jobs:
           hugo-version: "0.173.0"
           extended: true
       - run: hugo --minify
+      - name: Build Arabic search index (Pagefind)
+        run: npx -y pagefind@1.6.0 --site public
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./public
