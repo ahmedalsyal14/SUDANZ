@@ -14,10 +14,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.173.0"
+          extended: true
+      # الفحص على الموقع المبني لا المصدر: الروابط الداخلية والصور تُحلّ فعلياً،
+      # وروابط المصادر الخارجية تُفحص كما يراها القارئ
+      - run: hugo --minify
+      - run: npx -y pagefind@1.6.0 --site public
       - name: Check links
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --config lychee.toml --no-progress './content/**/*.md' './layouts/**/*.html' './static/**/*.html'
+          args: --config lychee.toml --no-progress --root-dir public './public/**/*.html'
           fail: true
           jobSummary: true
   lighthouse:
