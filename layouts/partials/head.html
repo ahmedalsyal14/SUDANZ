@@ -1,8 +1,68 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ if .IsHome }}سودانز | الشأن السوداني بعيون المواطن{{ else }}{{ .Title }} | سودانز{{ end }}</title>
-<meta name="description" content="{{ .Description | default .Site.Params.description }}">
+{{- $siteTitle := "سودانز | الشأن السوداني بعيون المواطن" }}
+{{- $title := cond .IsHome $siteTitle (printf "%s | سودانز" .Title) }}
+{{- $desc := .Description }}
+{{- if not $desc }}{{ with .Summary }}{{ $desc = . | plainify | replaceRE `\s+` " " | truncate 160 }}{{ end }}{{ end }}
+{{- $desc = $desc | default .Site.Params.description }}
+{{- $img := .Site.Params.defaultImage }}
+{{- with .Params.image }}{{ if or (strings.HasSuffix . ".jpg") (strings.HasSuffix . ".jpeg") (strings.HasSuffix . ".png") (strings.HasSuffix . ".webp") }}{{ $img = . }}{{ end }}{{ end }}
+{{- $imgAbs := $img | absURL }}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+<link rel="canonical" href="{{ .Permalink }}">
+{{- if .Params.noindex }}<meta name="robots" content="noindex,follow">{{ end }}
+<meta name="theme-color" content="#0c6b3f">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+{{- with .OutputFormats.Get "RSS" }}<link rel="alternate" type="application/rss+xml" title="سودانز — آخر الأخبار" href="{{ .Permalink }}">{{ end }}
+<meta property="og:site_name" content="سودانز">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ $imgAbs }}">
+{{- if eq $img .Params.image }}{{ with .Params.imagealt }}<meta property="og:image:alt" content="{{ . }}">{{ end }}{{ end }}
+{{- if .IsPage }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+<meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">
+{{- with .Params.axis }}<meta property="article:section" content="{{ . }}">{{ end }}
+{{- with .Params.tag }}<meta property="article:tag" content="{{ . }}">{{ end }}
+{{- end }}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $desc }}">
+<meta name="twitter:image" content="{{ $imgAbs }}">
+{{- if .IsPage }}
+{{- $author := dict "@type" "Organization" "name" "سودانز" "url" .Site.BaseURL }}
+{{- with .Params.byline }}{{ $author = dict "@type" "Person" "name" (replace . "بقلم " "") }}{{ end }}
+{{- $ld := dict
+  "@context" "https://schema.org"
+  "@type" (cond (eq .Params.kind "news") "NewsArticle" "Article")
+  "headline" .Title
+  "description" $desc
+  "image" (slice $imgAbs)
+  "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+  "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+  "author" $author
+  "publisher" (dict "@type" "Organization" "name" "سودانز" "url" .Site.BaseURL "logo" (dict "@type" "ImageObject" "url" ("/favicon.svg" | absURL)))
+  "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+  "inLanguage" "ar"
+  "articleSection" (.Params.axis | default .Section)
+}}
+<script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
+{{- $crumbs := dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" (slice
+  (dict "@type" "ListItem" "position" 1 "name" "سودانز" "item" .Site.BaseURL)
+  (dict "@type" "ListItem" "position" 2 "name" (.CurrentSection.Title | default .Section) "item" .CurrentSection.Permalink)
+  (dict "@type" "ListItem" "position" 3 "name" .Title "item" .Permalink)
+) }}
+<script type="application/ld+json">{{ $crumbs | jsonify | safeJS }}</script>
+{{- else if .IsHome }}
+{{- $ld := dict "@context" "https://schema.org" "@type" "WebSite" "name" "سودانز" "alternateName" $siteTitle "url" .Site.BaseURL "description" $desc "inLanguage" "ar" "publisher" (dict "@type" "Organization" "name" "سودانز" "url" .Site.BaseURL) }}
+<script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
+{{- end }}
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* ===== SUDANZ design system v2 — one container, one card, one rhythm ===== */
@@ -191,6 +251,12 @@ body.dark .scores-feed{background:#13181e;border-color:#ffffff30}
 }
 @media(max-width:370px){.scores-nav{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body,.card{transition:none}.card:hover{transform:none}}
+
+/* search */
+.search-wrap{max-width:860px;margin:0 auto}
+#search{--pagefind-ui-scale:.95;--pagefind-ui-primary:var(--green);--pagefind-ui-text:var(--ink);--pagefind-ui-background:var(--card);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--paper);--pagefind-ui-border-width:1px;--pagefind-ui-border-radius:14px;--pagefind-ui-font:inherit}
+#search .pagefind-ui__search-input{font-family:inherit}
+#search .pagefind-ui__result-title{font-weight:700}
 </style>
 <link rel="stylesheet" href="/interaction.css">
 <script src="/interaction.js" defer></script>
