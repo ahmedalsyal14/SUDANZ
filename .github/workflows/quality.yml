@@ -28,6 +28,15 @@ jobs:
           args: --config lychee.toml --no-progress --root-dir public './public/**/*.html'
           fail: true
           jobSummary: true
+          format: json
+          output: lychee/results.json
+      - name: Upload link-check report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lychee-results
+          path: lychee/results.json
+          if-no-files-found: ignore
   lighthouse:
     name: Lighthouse (live site)
     # الأداء يُقاس على الموقع الحي أسبوعياً أو يدوياً، لا مع كل نشر
