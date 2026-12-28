@@ -12,3 +12,4 @@ enableRobotsTXT = true
 [params]
   description = "الشأن السوداني بعيون المواطن — كل خبر له مصدر، وكل رقم له سند."
   defaultImage = "/images/citizen-pays.jpg"
+  goatcounter = "sudanz"
