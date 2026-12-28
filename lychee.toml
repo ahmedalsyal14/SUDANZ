@@ -3,8 +3,8 @@
 # وهي ليست دليلاً على موت الرابط.
 max_concurrency = 8
 max_retries = 2
-retry_wait_time = 3
-timeout = 20
+retry_wait_time = 5
+timeout = 45
 accept = [200, 201, 204, 206, 301, 302, 307, 308, 401, 403, 429]
 include_mail = false
 exclude = [
