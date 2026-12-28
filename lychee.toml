@@ -1,0 +1,18 @@
+# فحص روابط مصادر سودانز — الرابط الميت (404/410/فشل DNS) يفشل الفحص.
+# 403/429 مقبولة: مواقع إخبارية كثيرة تحجب الفحص الآلي أو تحدّ معدله،
+# وهي ليست دليلاً على موت الرابط.
+max_concurrency = 8
+max_retries = 2
+retry_wait_time = 3
+timeout = 20
+accept = [200, 201, 204, 206, 301, 302, 307, 308, 403, 429]
+include_mail = false
+exclude = [
+  '^https?://localhost',
+  '^https?://127\.0\.0\.1',
+  '^https?://(www\.)?facebook\.com/sharer',
+  '^https?://wa\.me/',
+  '^https?://sudanz\.site/',
+  '^/',
+  '^#',
+]
