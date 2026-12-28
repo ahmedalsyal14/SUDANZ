@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img">
+<rect width="1200" height="675" fill="#0b3d2e"/>
+<circle cx="1060" cy="90" r="190" fill="#ffffff" opacity="0.06"/>
+<circle cx="110" cy="560" r="160" fill="#ffffff" opacity="0.06"/>
+<rect width="1200" height="14" fill="#b91c1c"/>
+<g fill="none" stroke="#fbbf24">
+<circle cx="600" cy="270" r="170" stroke-width="10"/>
+<circle cx="600" cy="270" r="115" stroke-width="7" opacity="0.7"/>
+<circle cx="600" cy="270" r="60" stroke-width="7" opacity="0.5"/>
+<path d="M600 100 V440 M430 270 H770" stroke-width="6" opacity="0.6"/>
+<path d="M600 270 L735 155" stroke="#b91c1c" stroke-width="14" stroke-linecap="round"/>
+</g>
+<circle cx="600" cy="270" r="16" fill="#fbbf24"/>
+<circle cx="685" cy="205" r="13" fill="#b91c1c"/>
+<circle cx="520" cy="330" r="11" fill="#ffffff"/>
+<text x="600" y="505" text-anchor="middle" direction="rtl" font-family="Noto Kufi Arabic, Noto Sans Arabic, sans-serif" font-size="54" font-weight="bold" fill="#ffffff">رادار سودانز</text>
+<text x="600" y="562" text-anchor="middle" direction="rtl" font-family="Noto Kufi Arabic, Noto Sans Arabic, sans-serif" font-size="32" fill="#fbbf24">موجز الاثنين 28 ديسمبر 2026</text>
+<rect y="618" width="1200" height="57" fill="#b91c1c"/>
+<text x="600" y="657" text-anchor="middle" direction="rtl" font-family="Noto Kufi Arabic, Noto Sans Arabic, sans-serif" font-size="28" font-weight="bold" fill="#ffffff">سودانز | الشأن السوداني بعيون المواطن</text>
+</svg>
