@@ -13,6 +13,8 @@ exclude = [
   '^https?://(www\.)?facebook\.com/sharer',
   '^https?://wa\.me/',
   '^https?://sudanz\.site/',
+  # نقطة إرسال نموذج Web3Forms: POST فقط، فحص GET يعيد 405 دائماً
+  '^https://api\.web3forms\.com/',
   '^/',
   '^#',
 ]
