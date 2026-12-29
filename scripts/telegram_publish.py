@@ -158,11 +158,9 @@ def main() -> int:
     parser.add_argument("--no-wait", action="store_true", help="do not wait for the live page before posting")
     args = parser.parse_args()
 
-    paths = [
-        Path(line.strip())
-        for line in Path(args.files_from).read_text(encoding="utf-8").splitlines()
-        if line.strip().endswith(".md")
-    ]
+    # القائمة قد تصل سطراً لكل ملف أو مسافات بينها (حسب طريقة تمرير الإدخال)
+    tokens = Path(args.files_from).read_text(encoding="utf-8").split()
+    paths = [Path(token) for token in tokens if token.endswith(".md")]
     posts = []
     for path in paths:
         if not path.exists() or path.name == "_index.md":
