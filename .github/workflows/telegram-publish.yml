@@ -1,0 +1,64 @@
+name: Publish new articles to Telegram
+
+# ينشر كل خبر جديد يُضاف إلى content/ على قناة تلغرام بعد نجاح الدفع إلى main.
+# التوكن ومعرّف القناة يُخزّنان في أسرار المستودع، ولا يُكتبان في الملفات.
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "content/**/*.md"
+  workflow_dispatch:
+    inputs:
+      files:
+        description: "مسارات ملفات محددة للنشر اليدوي (سطر لكل ملف)"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: telegram-publish
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    name: Post new articles
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # نحتاج تاريخاً كاملاً لمقارنة الدفعة الحالية بما قبلها
+          fetch-depth: 0
+
+      - name: Collect newly added articles
+        id: changed
+        run: |
+          set -euo pipefail
+          out="$(mktemp)"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            printf '%s\n' "${{ github.event.inputs.files }}" > "$out"
+          else
+            # الملفات المضافة فقط: لا يُنشر تعديل خبر قديم ولا حذفه
+            base="${{ github.event.before }}"
+            if ! git cat-file -e "${base}^{commit}" 2>/dev/null; then
+              base="HEAD^"
+            fi
+            git diff --name-only --diff-filter=A "$base" "${{ github.sha }}" -- 'content/**/*.md' > "$out" || true
+          fi
+          echo "count=$(wc -l < "$out" | tr -d ' ')" >> "$GITHUB_OUTPUT"
+          cp "$out" "$RUNNER_TEMP/changed.txt"
+          cat "$out"
+
+      - name: Post to Telegram
+        if: steps.changed.outputs.count != '0'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          set -euo pipefail
+          if [ -z "${TELEGRAM_BOT_TOKEN:-}" ] || [ -z "${TELEGRAM_CHAT_ID:-}" ]; then
+            echo "::notice::TELEGRAM_BOT_TOKEN أو TELEGRAM_CHAT_ID غير مضبوط، لم يُرسل شيء"
+            exit 0
+          fi
+          python3 scripts/telegram_publish.py --files-from "$RUNNER_TEMP/changed.txt" --base-url https://sudanz.site
