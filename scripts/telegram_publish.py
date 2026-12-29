@@ -1,0 +1,207 @@
+#!/usr/bin/env python3
+"""Post newly published SUDANZ articles to a Telegram channel.
+
+Reads the Markdown files added in a push, takes the title and the first
+paragraph from each one, and sends a short Arabic post with the live link to
+the channel through the Telegram Bot API.
+
+Usage:
+  python3 scripts/telegram_publish.py --files-from changed.txt \
+      --base-url https://sudanz.site [--dry-run]
+
+Environment:
+  TELEGRAM_BOT_TOKEN   bot token from BotFather
+  TELEGRAM_CHAT_ID     channel @username or numeric id (-100...)
+
+Only Python's standard library is used, so the workflow needs no install step.
+"""
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+TELEGRAM_LIMIT = 4096          # Bot API hard limit for one message
+TEASER_CHARS = 220             # keeps the post short on a phone screen
+SEND_PAUSE_SECONDS = 3         # Telegram allows about one message per second per chat
+
+
+def parse_front_matter(text: str) -> tuple[dict, str]:
+    """Split a Hugo file into front matter fields and the body.
+
+    Only the simple `key: value` form is needed here; quoted values are
+    unquoted, everything else is kept as-is.
+    """
+    if not text.startswith("---"):
+        return {}, text
+    end = text.find("\n---", 3)
+    if end == -1:
+        return {}, text
+    raw = text[3:end]
+    body = text[end + 4:]
+    fields: dict[str, str] = {}
+    for line in raw.splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        if ":" not in line:
+            continue
+        key, value = line.split(":", 1)
+        value = value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+            value = value[1:-1]
+        fields[key.strip()] = value
+    return fields, body
+
+
+def first_paragraph(body: str) -> str:
+    match = re.search(r"<p[^>]*>(.*?)</p>", body, re.S)
+    text = match.group(1) if match else body
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = html.unescape(text)
+    text = re.sub(r"\s+", " ", text).strip()
+    if len(text) <= TEASER_CHARS:
+        return text
+    window = text[:TEASER_CHARS]
+    # نفضّل قطع الجملة عند آخر نقطة داخل الحد، وإلا عند آخر مسافة
+    sentence = max(window.rfind(". "), window.rfind("؟ "), window.rfind("! "))
+    if sentence >= TEASER_CHARS // 2:
+        return window[: sentence + 1].strip()
+    return window.rsplit(" ", 1)[0].rstrip("،,.;:") + "…"
+
+
+def article_url(path: Path, base_url: str) -> str:
+    parts = path.parts
+    if parts[0] != "content":
+        return ""
+    section = parts[1] if len(parts) > 2 else ""
+    slug = path.stem
+    if slug == "_index":
+        return ""
+    return f"{base_url.rstrip('/')}/{section}/{slug}/".replace("//", "/").replace(":/", "://")
+
+
+def build_message(fields: dict, body: str, url: str) -> str:
+    title = fields.get("title", "").strip()
+    teaser = first_paragraph(body)
+    tag = fields.get("tag", "").strip()
+    lines = [f"<b>{html.escape(title)}</b>"]
+    if teaser:
+        lines += ["", html.escape(teaser)]
+    lines += ["", f'<a href="{html.escape(url)}">{html.escape(url)}</a>']
+    if tag:
+        # الوسم يصل بصيغة "تصنيف · تصنيف فرعي": نأخذ الأول فقط ليبقى الوسم قصيراً
+        primary = re.split(r"\s*·\s*", tag)[0].strip()
+        hashtag = "#" + re.sub(r"[^\w\u0600-\u06FF]+", "_", primary).strip("_")
+        lines += ["", html.escape(hashtag)]
+    message = "\n".join(lines)
+    if len(message) > TELEGRAM_LIMIT:
+        message = message[: TELEGRAM_LIMIT - 1] + "…"
+    return message
+
+
+def wait_for_url(url: str, attempts: int = 6, pause: int = 15) -> bool:
+    """Wait until the article answers, so the post never links to a 404.
+
+    GitHub Pages needs a minute or so after the push; we give it up to about
+    ninety seconds and then post anyway, because the news matters more than
+    the perfect link.
+    """
+    for _ in range(attempts):
+        try:
+            request = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "sudanz-telegram/1.0"})
+            with urllib.request.urlopen(request, timeout=15) as response:
+                if response.status < 400:
+                    return True
+        except Exception:
+            pass
+        time.sleep(pause)
+    return False
+
+
+def send(token: str, chat_id: str, text: str) -> None:
+    payload = json.dumps(
+        {
+            "chat_id": chat_id,
+            "text": text,
+            "parse_mode": "HTML",
+            "disable_web_page_preview": False,
+        }
+    ).encode("utf-8")
+    request = urllib.request.Request(
+        f"https://api.telegram.org/bot{token}/sendMessage",
+        data=payload,
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    with urllib.request.urlopen(request, timeout=30) as response:
+        result = json.loads(response.read().decode("utf-8"))
+    if not result.get("ok"):
+        raise RuntimeError(result.get("description", "Telegram rejected the message"))
+
+
+def url_of(path: Path, base_url: str) -> str:
+    return article_url(path, base_url)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--files-from", required=True, help="file listing added Markdown paths, one per line")
+    parser.add_argument("--base-url", default="https://sudanz.site")
+    parser.add_argument("--dry-run", action="store_true", help="print the posts instead of sending them")
+    parser.add_argument("--no-wait", action="store_true", help="do not wait for the live page before posting")
+    args = parser.parse_args()
+
+    paths = [
+        Path(line.strip())
+        for line in Path(args.files_from).read_text(encoding="utf-8").splitlines()
+        if line.strip().endswith(".md")
+    ]
+    posts = []
+    for path in paths:
+        if not path.exists() or path.name == "_index.md":
+            continue
+        url = article_url(path, args.base_url)
+        if not url:
+            continue
+        fields, body = parse_front_matter(path.read_text(encoding="utf-8"))
+        if not fields.get("title"):
+            continue
+        posts.append((path, build_message(fields, body, url)))
+
+    if not posts:
+        print("no new articles to publish")
+        return 0
+
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+
+    for path, message in posts:
+        if args.dry_run or not token or not chat_id:
+            print(f"--- {path} ---")
+            print(message)
+            print()
+            continue
+        if not args.no_wait and not wait_for_url(url_of(path, args.base_url)):
+            print(f"warning: {path} did not answer yet; posting anyway", file=sys.stderr)
+        try:
+            send(token, chat_id, message)
+            print(f"posted {path}")
+        except (urllib.error.URLError, RuntimeError) as error:
+            print(f"failed to post {path}: {error}", file=sys.stderr)
+            return 1
+        time.sleep(SEND_PAUSE_SECONDS)
+
+    if not args.dry_run and (not token or not chat_id):
+        print("TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID is missing; nothing was sent")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
