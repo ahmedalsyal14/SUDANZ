@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>{{ partial "head.html" . }}</head>
 <body>
+<script>try{var t=localStorage.getItem('sudanz-theme');if(t==='dark'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches)){document.body.classList.add('dark');}}catch(e){}</script>
 {{ partial "header.html" . }}
 {{ block "main" . }}{{ end }}
 {{ partial "footer.html" . }}

@@ -1,8 +1,8 @@
 {{ define "main" }}
-<main{{ if not .Params.rawpage }} data-pagefind-body{{ end }}>
 {{ if .Params.rawpage }}
 {{ .Content }}
 {{ else }}
+<main data-pagefind-body>
 <header class="article-head">
 <a class="back" href="/{{ .Section }}/">العودة إلى {{ .Params.axis }}</a>
 <div class="kicker"><a href="/{{ .Section }}/">{{ .Params.axis }}</a>{{ with .Params.tag }} · {{ . }}{{ end }}</div>
@@ -19,6 +19,6 @@
 {{ replaceRE $legacyShare "" .Content | safeHTML }}
 </article>
 <div data-pagefind-ignore>{{ partial "interaction.html" . }}</div>
-{{ end }}
 </main>
+{{ end }}
 {{ end }}

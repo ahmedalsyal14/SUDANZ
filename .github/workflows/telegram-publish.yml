@@ -33,18 +33,23 @@ jobs:
 
       - name: Collect newly added articles
         id: changed
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_FILES: ${{ github.event.inputs.files }}
+          EVENT_BEFORE: ${{ github.event.before }}
+          EVENT_SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
           out="$(mktemp)"
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            printf '%s\n' "${{ github.event.inputs.files }}" > "$out"
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            printf '%s\n' "$INPUT_FILES" > "$out"
           else
             # الملفات المضافة فقط: لا يُنشر تعديل خبر قديم ولا حذفه
-            base="${{ github.event.before }}"
+            base="$EVENT_BEFORE"
             if ! git cat-file -e "${base}^{commit}" 2>/dev/null; then
               base="HEAD^"
             fi
-            git diff --name-only --diff-filter=A "$base" "${{ github.sha }}" -- 'content/**/*.md' > "$out" || true
+            git diff --name-only --diff-filter=A "$base" "$EVENT_SHA" -- 'content/**/*.md' > "$out" || true
           fi
           echo "count=$(wc -l < "$out" | tr -d ' ')" >> "$GITHUB_OUTPUT"
           cp "$out" "$RUNNER_TEMP/changed.txt"

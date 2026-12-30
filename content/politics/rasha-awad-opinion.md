@@ -12,7 +12,7 @@ rawpage: true
 url: "/rasha-awad-opinion.html"
 ---
 <div class="art"><img src="/images/rasha-awad-opinion.svg" alt="رسم توضيحي بميزان العدالة وألوان مستوحاة من السودان"></div>
-<main>
+<main data-pagefind-body>
 <header class="article-head">
 <a class="back" href="/#analysis">العودة إلى قراءة وتفسير</a>
 <div class="kicker">مقال رأي</div>
@@ -25,7 +25,7 @@ url: "/rasha-awad-opinion.html"
 <p>ولنترك الد.عم السريع جانبا ، من المسؤول عن تأسيس درع السودان؟ اين يكمن جذره في الديمقراطية الثالثة؟ ومن المسؤول عن تكوين مليشيات البراء بن مالك والبنيان المرصوص والبرق الخاطف والوعد الصادق وكل كتائب الظل التي تتسلح وتتمول من مال الشعب السوداني ولا يعرف احد عددها وعتادها وقادتها الحقيقيون </p>
 <p> بدلا   من المثابرة على ترديد هذا الهراء ، يجب ان يتحلى الكيزان وابواقهم المدنية والعسكرية بالشجاعة ويعترفوا بالجريمة التي ارتكبوها في حق هذا الوطن ويعتذروا عنها ، اما اذا استعصى عليهم الاعتذار فيجب ان يكفوا عن مزاوجة الاجرام بالجبن والتدليس والبجاحة ، فيتنصلوا عن المسؤولية عبر الصاقها بغيرهم! المجرم الذي لديه شجاعة الاعتراف خير من المجرم الذي يلصق جرائمه بضحاياه !</p>
 </article>
-<section class="sx-panel sx-article-panel" data-sx-article="rasha-awad-opinion" id="interact" aria-labelledby="sx-interact-heading">
+<section class="sx-panel sx-article-panel" data-sx-article="rasha-awad-opinion" id="interact" aria-labelledby="sx-interact-heading" data-pagefind-ignore>
 <h2 class="sx-title" id="sx-interact-heading">تفاعل مع المقال</h2>
 <div data-sx-actions></div>
 <p class="sx-note">التفاعلات بدون تسجيل عبر <a href="https://reactioncount.com/privacy/" rel="noopener noreferrer">Reaction Count</a>.</p>
@@ -36,4 +36,5 @@ url: "/rasha-awad-opinion.html"
 <noscript><p class="sx-note">فعّل JavaScript لعرض التعليقات.</p></noscript>
 <p role="status" data-sx-comment-status></p><div id="graphcomment" hidden></div></div>
 </section>
+</main>
 

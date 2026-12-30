@@ -7,14 +7,17 @@
 <script>
 (() => {
   const frame = document.getElementById('scores-frame');
+  if (!frame) return;
   let theme = 'light';
-  new MutationObserver(() => {
+  const sync = () => {
     const next = document.body.classList.contains('dark') ? 'dark' : 'light';
     if (theme === next) return;
     theme = next;
     const src = new URL(frame.src);
     src.searchParams.set('theme', theme);
     frame.src = src.href;
-  }).observe(document.body, {attributes: true, attributeFilter: ['class']});
+  };
+  sync();
+  new MutationObserver(sync).observe(document.body, {attributes: true, attributeFilter: ['class']});
 })();
 </script>

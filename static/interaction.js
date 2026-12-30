@@ -22,7 +22,7 @@
     link.href = `/support.html?${new URLSearchParams({topic})}`;
     return link;
   };
-  const addVotes = (where, topic, key) => {
+  const addVotes = (where, topic, key, lazy = false) => {
     const widgetId = `rcdc-sudanz-${key}`;
     // Reaction Count's form URL includes the widget ID as the fragment. Keep the ID stable across edits.
     const target = new URL(topic);
@@ -46,24 +46,49 @@
       btn.append(glyph, node('span', '', label), count);
       form.append(btn);
     }
-    const style = document.createElement('link');
-    style.rel = 'stylesheet';
-    style.href = `https://api.reactioncount.com/api/counts.css?${parameter}`;
-    style.referrerPolicy = 'no-referrer';
-    // A missing count is not a confirmed zero.
-    style.addEventListener('error', () => form.setAttribute('data-counts-unavailable', ''));
+    const loadCounts = () => {
+      if (form.dataset.countsLoaded) return;
+      form.dataset.countsLoaded = '1';
+      const style = document.createElement('link');
+      style.rel = 'stylesheet';
+      style.href = `https://api.reactioncount.com/api/counts.css?${parameter}`;
+      style.referrerPolicy = 'no-referrer';
+      // A missing count is not a confirmed zero.
+      style.addEventListener('error', () => form.setAttribute('data-counts-unavailable', ''));
+      document.head.append(style);
+    };
     where.append(form);
-    document.head.append(style);
+    if (lazy) return loadCounts;
+    loadCounts();
+    return null;
   };
   const topicIds = /^[a-z0-9][a-z0-9_-]{0,95}$/;
+  const countLoaders = new WeakMap();
+  const countsObserver = typeof IntersectionObserver === 'function'
+    ? new IntersectionObserver((entries, observer) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const load = countLoaders.get(entry.target);
+          if (load) {
+            load();
+            countLoaders.delete(entry.target);
+          }
+          observer.unobserve(entry.target);
+        }
+      }, {rootMargin: '200px 0px'})
+    : null;
   document.querySelectorAll('#news article[id], #news article[data-topic-id]').forEach((card) => {
     const key = card.dataset.topicId || card.id;
     if (!topicIds.test(key) || !card.id) return;
     const topic = `${root}#${encodeURIComponent(card.id)}`;
     const actions = node('div', 'sx-card-actions');
-    addVotes(actions, topic, `news-${key}`);
+    const load = addVotes(actions, topic, `news-${key}`, Boolean(countsObserver));
     actions.append(reportLink(topic));
     card.append(actions);
+    if (countsObserver && load) {
+      countLoaders.set(card, load);
+      countsObserver.observe(card);
+    }
   });
   document.querySelectorAll('[data-sx-article]').forEach((section) => {
     const key = section.dataset.sxArticle;
