@@ -25,12 +25,14 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
 TELEGRAM_LIMIT = 4096          # Bot API hard limit for one message
 TEASER_CHARS = 220             # keeps the post short on a phone screen
 SEND_PAUSE_SECONDS = 3         # Telegram allows about one message per second per chat
+MAX_RETRY_AFTER_SECONDS = 30   # cap waiting time on Telegram 429 responses
 
 
 def parse_front_matter(text: str) -> tuple[dict, str]:
@@ -60,10 +62,42 @@ def parse_front_matter(text: str) -> tuple[dict, str]:
     return fields, body
 
 
+def strip_markdown(text: str) -> str:
+    """Convert basic inline/block Markdown into plain text for a teaser."""
+    lines = []
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
+        if not line:
+            if lines:
+                break
+            continue
+        # Skip headings and horizontal rules so the teaser starts with prose.
+        if line.startswith("#") or re.fullmatch(r"[-*_]{3,}", line):
+            continue
+        line = re.sub(r"^>\s*", "", line)
+        line = re.sub(r"^(?:[-*+]|\d+\.)\s+", "", line)
+        lines.append(line)
+    plain = " ".join(lines)
+    plain = re.sub(r"!\[([^\]]*)\]\([^)]+\)", r"\1", plain)
+    plain = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", plain)
+    plain = re.sub(r"`([^`]+)`", r"\1", plain)
+    plain = re.sub(r"\*\*([^*]+)\*\*", r"\1", plain)
+    plain = re.sub(r"__([^_]+)__", r"\1", plain)
+    plain = re.sub(r"(?<!\w)\*([^*]+)\*(?!\w)", r"\1", plain)
+    plain = re.sub(r"(?<!\w)_([^_]+)_(?!\w)", r"\1", plain)
+    return plain
+
+
 def first_paragraph(body: str) -> str:
-    match = re.search(r"<p[^>]*>(.*?)</p>", body, re.S)
-    text = match.group(1) if match else body
-    text = re.sub(r"<[^>]+>", " ", text)
+    source = body
+    article_match = re.search(r"<article[^>]*>(.*?)</article>", body, re.S)
+    if article_match:
+        source = article_match.group(1)
+    match = re.search(r"<p[^>]*>(.*?)</p>", source, re.S)
+    if match:
+        text = re.sub(r"<[^>]+>", " ", match.group(1))
+    else:
+        text = re.sub(r"<[^>]+>", " ", strip_markdown(source))
     text = html.unescape(text)
     text = re.sub(r"\s+", " ", text).strip()
     if len(text) <= TEASER_CHARS:
@@ -76,7 +110,12 @@ def first_paragraph(body: str) -> str:
     return window.rsplit(" ", 1)[0].rstrip("،,.;:") + "…"
 
 
-def article_url(path: Path, base_url: str) -> str:
+def article_url(path: Path, base_url: str, custom_url: str = "") -> str:
+    base = base_url.rstrip("/") + "/"
+    if custom_url:
+        candidate = urllib.parse.urljoin(base, custom_url.strip())
+        if urllib.parse.urlparse(candidate).netloc == urllib.parse.urlparse(base).netloc:
+            return candidate
     parts = path.parts
     if parts[0] != "content":
         return ""
@@ -84,7 +123,8 @@ def article_url(path: Path, base_url: str) -> str:
     slug = path.stem
     if slug == "_index":
         return ""
-    return f"{base_url.rstrip('/')}/{section}/{slug}/".replace("//", "/").replace(":/", "://")
+    rel = f"{section}/{slug}/" if section else f"{slug}/"
+    return urllib.parse.urljoin(base, rel)
 
 
 def build_message(fields: dict, body: str, url: str) -> str:
@@ -134,20 +174,30 @@ def send(token: str, chat_id: str, text: str) -> None:
             "disable_web_page_preview": False,
         }
     ).encode("utf-8")
-    request = urllib.request.Request(
-        f"https://api.telegram.org/bot{token}/sendMessage",
-        data=payload,
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
-    with urllib.request.urlopen(request, timeout=30) as response:
-        result = json.loads(response.read().decode("utf-8"))
-    if not result.get("ok"):
-        raise RuntimeError(result.get("description", "Telegram rejected the message"))
-
-
-def url_of(path: Path, base_url: str) -> str:
-    return article_url(path, base_url)
+    for attempt in range(2):
+        request = urllib.request.Request(
+            f"https://api.telegram.org/bot{token}/sendMessage",
+            data=payload,
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                result = json.loads(response.read().decode("utf-8"))
+        except urllib.error.HTTPError as err:
+            if err.code == 429 and attempt == 0:
+                retry_after = SEND_PAUSE_SECONDS
+                try:
+                    body = json.loads(err.read().decode("utf-8"))
+                    retry_after = int(body.get("parameters", {}).get("retry_after", retry_after))
+                except Exception:
+                    pass
+                time.sleep(min(max(retry_after, 1), MAX_RETRY_AFTER_SECONDS))
+                continue
+            raise
+        if not result.get("ok"):
+            raise RuntimeError(result.get("description", "Telegram rejected the message"))
+        return
 
 
 def main() -> int:
@@ -165,13 +215,13 @@ def main() -> int:
     for path in paths:
         if not path.exists() or path.name == "_index.md":
             continue
-        url = article_url(path, args.base_url)
-        if not url:
-            continue
         fields, body = parse_front_matter(path.read_text(encoding="utf-8"))
         if not fields.get("title"):
             continue
-        posts.append((path, build_message(fields, body, url)))
+        url = article_url(path, args.base_url, fields.get("url", ""))
+        if not url:
+            continue
+        posts.append((path, url, build_message(fields, body, url)))
 
     if not posts:
         print("no new articles to publish")
@@ -180,13 +230,13 @@ def main() -> int:
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 
-    for path, message in posts:
+    for path, url, message in posts:
         if args.dry_run or not token or not chat_id:
             print(f"--- {path} ---")
             print(message)
             print()
             continue
-        if not args.no_wait and not wait_for_url(url_of(path, args.base_url)):
+        if not args.no_wait and not wait_for_url(url):
             print(f"warning: {path} did not answer yet; posting anyway", file=sys.stderr)
         try:
             send(token, chat_id, message)
