@@ -1,0 +1,28 @@
+# أسرار ومتغيرات بيئة — لا تُرفع أبداً
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.keystore
+*.jks
+
+# مخرجات البناء والفحص المحلي
+public/
+resources/
+.hugo_build.lock
+node_modules/
+lychee/
+.lighthouseci/
+
+# ملفات النظام والمحرر
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# سجلات
+*.log
