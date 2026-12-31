@@ -1,0 +1,16 @@
+version: 2
+# تنبيهات التحديثات الأمنية للـ actions والـ Gradle، بلا تحديث تلقائي للنسخ الكبرى.
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: "gradle"
+    directory: "/android-preview"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 3
