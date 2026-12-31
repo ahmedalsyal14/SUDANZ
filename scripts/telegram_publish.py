@@ -5,6 +5,10 @@ Reads the Markdown files added in a push, takes the title and the first
 paragraph from each one, and sends a short Arabic post with the live link to
 the channel through the Telegram Bot API.
 
+A post goes out only after the article answers on the site and shows its own
+title. A new article URL exists only once the Pages deploy has succeeded, so
+an unverified article is skipped and logged instead of being posted.
+
 Usage:
   python3 scripts/telegram_publish.py --files-from changed.txt \
       --base-url https://sudanz.site [--dry-run]
@@ -33,6 +37,9 @@ TELEGRAM_LIMIT = 4096          # Bot API hard limit for one message
 TEASER_CHARS = 220             # keeps the post short on a phone screen
 SEND_PAUSE_SECONDS = 3         # Telegram allows about one message per second per chat
 MAX_RETRY_AFTER_SECONDS = 30   # cap waiting time on Telegram 429 responses
+LIVE_ATTEMPTS = 10             # about three and a half minutes of waiting for the deploy
+LIVE_PAUSE_SECONDS = 20
+LIVE_TIMEOUT_SECONDS = 20
 
 
 def parse_front_matter(text: str) -> tuple[dict, str]:
@@ -146,23 +153,46 @@ def build_message(fields: dict, body: str, url: str) -> str:
     return message
 
 
-def wait_for_url(url: str, attempts: int = 6, pause: int = 15) -> bool:
-    """Wait until the article answers, so the post never links to a 404.
+def _normalise(text: str) -> str:
+    return re.sub(r"\s+", " ", html.unescape(text)).strip()
 
-    GitHub Pages needs a minute or so after the push; we give it up to about
-    ninety seconds and then post anyway, because the news matters more than
-    the perfect link.
+
+def check_live(url: str, title: str) -> tuple[bool, str]:
+    """Say whether the article is live on the site, and why not when it is not.
+
+    A new article URL only answers after the Pages deploy succeeds, so this
+    check is the deploy gate as well as the link check: it asks for status 200
+    and for the article's own title inside the page. Anything else counts as
+    not published yet.
     """
-    for _ in range(attempts):
-        try:
-            request = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "sudanz-telegram/1.0"})
-            with urllib.request.urlopen(request, timeout=15) as response:
-                if response.status < 400:
-                    return True
-        except Exception:
-            pass
-        time.sleep(pause)
-    return False
+    try:
+        request = urllib.request.Request(
+            url,
+            headers={"User-Agent": "sudanz-telegram/1.0", "Cache-Control": "no-cache"},
+        )
+        with urllib.request.urlopen(request, timeout=LIVE_TIMEOUT_SECONDS) as response:
+            status = response.status
+            page = response.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as error:
+        return False, f"the page answered {error.code}"
+    except Exception as error:  # network error, DNS, timeout
+        return False, f"the page did not answer ({type(error).__name__})"
+    if status != 200:
+        return False, f"the page answered {status}"
+    if _normalise(title) not in _normalise(page):
+        return False, "the page is live but does not show the article title yet"
+    return True, "live"
+
+
+def wait_until_live(url: str, title: str, attempts: int = LIVE_ATTEMPTS, pause: int = LIVE_PAUSE_SECONDS) -> tuple[bool, str]:
+    reason = "not checked"
+    for attempt in range(attempts):
+        ok, reason = check_live(url, title)
+        if ok:
+            return True, reason
+        if attempt < attempts - 1:
+            time.sleep(pause)
+    return False, reason
 
 
 def send(token: str, chat_id: str, text: str) -> None:
@@ -205,7 +235,11 @@ def main() -> int:
     parser.add_argument("--files-from", required=True, help="file listing added Markdown paths, one per line")
     parser.add_argument("--base-url", default="https://sudanz.site")
     parser.add_argument("--dry-run", action="store_true", help="print the posts instead of sending them")
-    parser.add_argument("--no-wait", action="store_true", help="do not wait for the live page before posting")
+    parser.add_argument("--no-wait", action="store_true", help="do not verify the live page before posting")
+    parser.add_argument("--live-attempts", type=int, default=LIVE_ATTEMPTS,
+                        help=f"how many times to check the live article (default {LIVE_ATTEMPTS})")
+    parser.add_argument("--live-pause", type=int, default=LIVE_PAUSE_SECONDS,
+                        help=f"seconds between live checks (default {LIVE_PAUSE_SECONDS})")
     args = parser.parse_args()
 
     # القائمة قد تصل سطراً لكل ملف أو مسافات بينها (حسب طريقة تمرير الإدخال)
@@ -216,12 +250,13 @@ def main() -> int:
         if not path.exists() or path.name == "_index.md":
             continue
         fields, body = parse_front_matter(path.read_text(encoding="utf-8"))
-        if not fields.get("title"):
+        title = fields.get("title", "").strip()
+        if not title:
             continue
         url = article_url(path, args.base_url, fields.get("url", ""))
         if not url:
             continue
-        posts.append((path, url, build_message(fields, body, url)))
+        posts.append((path, title, url, build_message(fields, body, url)))
 
     if not posts:
         print("no new articles to publish")
@@ -229,15 +264,21 @@ def main() -> int:
 
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    skipped: list[str] = []
 
-    for path, url, message in posts:
+    for path, title, url, message in posts:
         if args.dry_run or not token or not chat_id:
             print(f"--- {path} ---")
             print(message)
             print()
             continue
-        if not args.no_wait and not wait_for_url(url):
-            print(f"warning: {path} did not answer yet; posting anyway", file=sys.stderr)
+        if not args.no_wait:
+            ok, reason = wait_until_live(url, title, attempts=max(1, args.live_attempts), pause=max(0, args.live_pause))
+            if not ok:
+                # لا نشر لخبر غير منشور: نتخطاه ونسجّله بدل إرسال رابط مكسور
+                print(f"::warning::skipped {path}: {reason} ({url})", file=sys.stderr)
+                skipped.append(f"{path} ({reason})")
+                continue
         try:
             send(token, chat_id, message)
             print(f"posted {path}")
@@ -248,6 +289,11 @@ def main() -> int:
 
     if not args.dry_run and (not token or not chat_id):
         print("TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID is missing; nothing was sent")
+    if skipped:
+        print(f"skipped {len(skipped)} article(s) that are not live yet; nothing was posted for them:")
+        for entry in skipped:
+            print(f"  - {entry}")
+        print("::notice::some articles were skipped because they are not live yet")
     return 0
 
 
