@@ -1,6 +1,9 @@
 name: Publish new articles to Telegram
 
-# ينشر كل خبر جديد يُضاف إلى content/ على قناة تلغرام بعد نجاح الدفع إلى main.
+# ينشر كل خبر جديد يُضاف إلى content/ على قناة تلغرام، بعد نجاح النشر على الموقع فقط:
+# لا يُرسل الخبر إلا بعد أن تكون صفحته حيّة على sudanz.site وتحمل عنوانه.
+# صفحة الخبر الجديد لا توجد إلا بعد نجاح مسار النشر، فالفحص هو بوابة النشر نفسها.
+# أي خبر لم يتحقق يتخطاه السكربت ويسجّل السبب، ولا يُرسل رابط مكسور.
 # التوكن ومعرّف القناة يُخزّنان في أسرار المستودع، ولا يُكتبان في الملفات.
 on:
   push:
@@ -55,7 +58,7 @@ jobs:
           cp "$out" "$RUNNER_TEMP/changed.txt"
           cat "$out"
 
-      - name: Post to Telegram
+      - name: Post to Telegram (only articles verified live)
         if: steps.changed.outputs.count != '0'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
