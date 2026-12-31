@@ -85,3 +85,12 @@ jobs:
           configPath: ./lighthouserc.json
           uploadArtifacts: true
           temporaryPublicStorage: false
+  content-html:
+    name: Guard article HTML (no executable markup)
+    # goldmark يعمل في hugo.toml بـ unsafe = true، أي أن HTML داخل المقالات
+    # يصل إلى متصفح القارئ كما هو. هذا الفحص هو الحدّ: يفشل إذا دخل وسم
+    # قابل للتنفيذ (script, iframe, on*=, javascript:) إلى content/
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/check_content_html.py
