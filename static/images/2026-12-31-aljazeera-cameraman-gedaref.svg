@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img">
+<rect width="1200" height="675" fill="#0b3d2e"/>
+<circle cx="1060" cy="90" r="190" fill="#ffffff" opacity="0.06"/>
+<circle cx="110" cy="560" r="160" fill="#ffffff" opacity="0.06"/>
+<rect width="1200" height="14" fill="#b91c1c"/>
+<g fill="none" stroke="#fbbf24" stroke-width="14" stroke-linejoin="round" stroke-linecap="round">
+<rect x="430" y="150" width="260" height="150" rx="18"/>
+<path d="M690 190 L790 145 L790 305 L690 260"/>
+<path d="M520 300 L480 390 M600 300 L640 390 M560 300 L560 390"/>
+</g>
+<circle cx="560" cy="225" r="42" fill="none" stroke="#ffffff" stroke-width="12"/>
+<circle cx="560" cy="225" r="14" fill="#b91c1c"/>
+<g>
+<rect x="872" y="300" width="36" height="95" rx="6" fill="#ffffff"/>
+<path d="M890 235 Q922 278 890 300 Q858 278 890 235" fill="#fbbf24"/>
+<circle cx="890" cy="272" r="42" fill="#fbbf24" opacity="0.18"/>
+</g>
+<text x="600" y="472" text-anchor="middle" direction="rtl" font-family="Noto Kufi Arabic, Noto Sans Arabic, sans-serif" font-size="52" font-weight="bold" fill="#ffffff">استشهاد مصور الجزيرة الطيب حسن</text><text x="600" y="532" text-anchor="middle" direction="rtl" font-family="Noto Kufi Arabic, Noto Sans Arabic, sans-serif" font-size="44" font-weight="bold" fill="#ffffff">باستهداف مسيّرة لفندق في القضارف</text>
+<text x="600" y="588" text-anchor="middle" direction="rtl" font-family="Noto Kufi Arabic, Noto Sans Arabic, sans-serif" font-size="32" fill="#fbbf24">السياسة والشأن السوداني</text>
+<rect y="618" width="1200" height="57" fill="#b91c1c"/>
+<text x="600" y="657" text-anchor="middle" direction="rtl" font-family="Noto Kufi Arabic, Noto Sans Arabic, sans-serif" font-size="28" font-weight="bold" fill="#ffffff">سودانز | الشأن السوداني بعيون المواطن</text>
+</svg>
