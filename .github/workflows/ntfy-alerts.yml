@@ -1,0 +1,64 @@
+name: Sudanz ntfy alerts
+
+# Sends Ahmed an instant ntfy push when a site workflow fails,
+# instead of relying on delayed GitHub failure email.
+# The topic name is a secret: repo Settings > Secrets and variables >
+# Actions > New repository secret, name NTFY_TOPIC.
+# Never put the topic value in this file or in logs.
+
+on:
+  workflow_run:
+    workflows: ["Deploy Hugo site to Pages", "Sudanz quality checks"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send ntfy alert
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          EVENT_NAME: ${{ github.event_name }}
+          WORKFLOW_NAME: ${{ github.event.workflow_run.name }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+        run: |
+          if [ -z "$NTFY_TOPIC" ]; then
+            echo "NTFY_TOPIC secret is not set; skipping alert."
+            exit 0
+          fi
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            export TITLE="Sudanz alerts connected"
+            export MESSAGE="Test alert from GitHub Actions. Failure alerts for Sudanz will arrive here."
+            export PRIORITY=3
+            export CLICK="https://sudanz.site"
+          else
+            export TITLE="Sudanz workflow failed"
+            export MESSAGE="$WORKFLOW_NAME failed. Tap to open the run."
+            export PRIORITY=5
+            export CLICK="$RUN_URL"
+          fi
+          python3 - <<'PY'
+          import json, os, urllib.request
+          payload = {
+              "topic": os.environ["NTFY_TOPIC"],
+              "title": os.environ["TITLE"],
+              "message": os.environ["MESSAGE"],
+              "priority": int(os.environ["PRIORITY"]),
+              "tags": ["warning"] if os.environ["PRIORITY"] == "5" else ["white_check_mark"],
+              "click": os.environ["CLICK"],
+          }
+          req = urllib.request.Request(
+              "https://ntfy.sh",
+              data=json.dumps(payload).encode(),
+              headers={"Content-Type": "application/json"},
+          )
+          with urllib.request.urlopen(req, timeout=20) as resp:
+              print("ntfy status:", resp.status)
+          PY
