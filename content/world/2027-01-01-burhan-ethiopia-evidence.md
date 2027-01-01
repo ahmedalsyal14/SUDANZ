@@ -1,5 +1,5 @@
 ---
-image: "/images/2027-01-01-burhan-ethiopia.jpg"
+image: "/images/2027-01-01-burhan-ethiopia-sm.jpg"
 imagealt: "عبد الفتاح البرهان في قمة عدم الانحياز عام 2019"
 imagecaption: "عبد الفتاح البرهان في قمة عدم الانحياز 2019 | خدمة صحافة رئاسة جمهورية أذربيجان / ويكيميديا كومنز"
 imagelicenseurl: "https://commons.wikimedia.org/wiki/File:Abdel_Fattah_al-Burhan,_2019_(cropped).jpg"
