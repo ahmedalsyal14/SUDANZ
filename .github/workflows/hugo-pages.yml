@@ -20,8 +20,14 @@ jobs:
           hugo-version: "0.173.0"
           extended: true
       - run: hugo --minify
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
       - name: Build Arabic search index (Pagefind)
         run: npx -y pagefind@1.6.0 --site public
+      - run: npm ci
+      - run: npm run build:offline
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./public
