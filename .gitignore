@@ -2,3 +2,11 @@ node_modules/
 public/
 resources/_gen/
 .hugo_build.lock
+.env
+.env.*
+!.env.example
+*.keystore
+KEYSTORE-INFO.txt
+canva-*.json
+*.swp
+.DS_Store
