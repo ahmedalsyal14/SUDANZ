@@ -158,9 +158,11 @@
     notice.toggleAttribute('data-error', type === 'error');
     notice.toggleAttribute('data-ok', type === 'ok');
   };
+  let lastSubmitAt = 0;
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (btn.disabled) return;
+    if (Date.now() - lastSubmitAt < 30000) { show('أرسلت رسالة قبل قليل. انتظر قليلًا قبل إرسال أخرى.', 'error'); return; }
     const selectedTopic = urlForTopic(topic.value);
     if (topic.value.trim() && !selectedTopic) {
       show('أدخل رابطًا صالحًا لموضوع على سودانز.', 'error');
@@ -185,6 +187,7 @@
       if (!result.ok || response.success !== true) throw Error('not accepted');
       show('تم إرسال رسالتك. شكرًا لتواصلك مع سودانز.', 'ok');
       form.reset();
+      lastSubmitAt = Date.now();
       if (source) {
         topic.value = source;
         choice.value = 'بلاغ أو تصحيح';
