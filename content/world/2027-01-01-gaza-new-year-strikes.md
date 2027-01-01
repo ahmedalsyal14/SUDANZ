@@ -1,5 +1,5 @@
 ---
-image: "/images/2027-01-01-gaza-new-year.jpg"
+image: "/images/2027-01-01-gaza-houses.jpg"
 imagealt: "دمار واسع في حي سكني بقطاع غزة بعد غارات إسرائيلية"
 imagecaption: "ما تبقّى من منازل في غزة بعد الغارات | Jaber Jehad Badwan / ويكيميديا كومنز (CC BY-SA 4.0)"
 imagelicenseurl: "https://commons.wikimedia.org/wiki/File:What_remains_of_the_houses_in_Gaza_after_the_airstrikes_during_the_winter_season.jpg"
