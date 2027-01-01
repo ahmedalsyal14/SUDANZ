@@ -1,5 +1,5 @@
 ---
-image: "/images/2027-01-01-riyadh-derby.jpg"
+image: "/images/2027-01-01-riyadh-derby-park.jpg"
 imagealt: "من داخل ملعب الأول بارك في الرياض، معقل النصر"
 imagecaption: "ملعب الأول بارك في الرياض | Alawaalpark stadium / ويكيميديا كومنز (CC BY-SA 4.0)"
 imagelicenseurl: "https://commons.wikimedia.org/wiki/File:Alawwal_stadium.jpg"
