@@ -1,0 +1,49 @@
+/* ===== SUDANZ — طبقة حركة خفيفة (CSS فقط، بلا مكتبات) =====
+   الغرض: ظهور ناعم للبطاقات عند التمرير، لمسة أهدأ على الجوال،
+   وتنقّل أنعم بين الصفحات. لا تغيّر أي مقاس أو لون أو ترتيب. */
+
+/* 1) تنقّل أنعم بين الصفحات (Chrome 126+ وSafari 18.2+؛ غير المدعوم يتجاهلها) */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:sxz-out .16s ease both}
+::view-transition-new(root){animation:sxz-in .22s ease both}
+@keyframes sxz-out{to{opacity:0}}
+@keyframes sxz-in{from{opacity:0}}
+
+/* 2) ظهور ناعم للبطاقات والعناوين مع التمرير (Scroll-driven، بلا جافاسكربت) */
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion: no-preference){
+    .card,h2.sec,.pricebox,.axis-card{
+      animation:sxz-rise linear both;
+      animation-timeline:view();
+      animation-range:entry 0% entry 50%;
+    }
+    /* تتابع خفيف بين أعمدة الشبكة على الشاشات الكبيرة */
+    .grid > .card:nth-child(3n+2){animation-range:entry 7% entry 57%}
+    .grid > .card:nth-child(3n){animation-range:entry 14% entry 64%}
+    @keyframes sxz-rise{
+      from{opacity:0;translate:0 16px}
+      to{opacity:1;translate:0 0}
+    }
+  }
+}
+
+/* 3) صورة الخبر تتحرك بهدوء داخل البطاقة على الحاسوب */
+@media (hover:hover) and (prefers-reduced-motion: no-preference){
+  .card-img img{transition:transform .55s cubic-bezier(.22,.61,.36,1)}
+  .card:hover .card-img img,.card:focus-within .card-img img{transform:scale(1.035)}
+  .card{transition:transform .18s,box-shadow .18s,border-color .18s}
+  .card:hover{border-color:color-mix(in srgb,var(--green) 32%,var(--line))}
+}
+
+/* 4) على الجوال: ضغطة البطاقة تردّ بلمسة خفيفة بدل ما تثبت */
+@media (hover:none) and (prefers-reduced-motion: no-preference){
+  .card:active{transform:scale(.985)}
+  .btn:active,.readmore:active,.toggle:active,.topbar nav a:active{opacity:.72}
+}
+
+/* 5) احترام تقليل الحركة، والطباعة */
+@media (prefers-reduced-motion: reduce){
+  ::view-transition-old(root),::view-transition-new(root){animation:none}
+  .card,.card-img img{animation:none!important;transition:none!important;translate:none!important}
+}
+@media print{.card,h2.sec,.pricebox{animation:none!important;opacity:1!important;translate:none!important}}
