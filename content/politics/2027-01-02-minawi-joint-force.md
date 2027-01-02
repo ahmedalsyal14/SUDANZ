@@ -1,5 +1,5 @@
 ---
-image: "/images/2027-01-02-minawi-joint-force-merged.jpg"
+image: "/images/2027-01-02-minawi-statement-composite.jpg"
 imagealt: "صفحتا بيان القوة المشتركة لحركات الكفاح المسلح: صفحة النص وصفحة توقيعات التنظيمات الثمانية"
 imagecaption: "صورة وصلت إلى سودانز"
 title: "القوة المشتركة تعفي مني أركو مناوي من الإشراف عليها ببيان من ثمانية تنظيمات"
