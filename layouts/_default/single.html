@@ -2,6 +2,7 @@
 {{ if .Params.rawpage }}
 {{ .Content }}
 {{ else }}
+<div class="reading-progress" aria-hidden="true"></div>
 <main data-pagefind-body>
 <header class="article-head">
 <a class="back" href="/{{ .Section }}/">العودة إلى {{ .Params.axis }}</a>
@@ -18,6 +19,23 @@
 {{ $legacyShare := `<div class="share">\s*<a href="https://wa\.me/\?text=[^"]*"[^>]*>[^<]*</a>\s*<a href="https://www\.facebook\.com/sharer/sharer\.php\?u=[^"]*"[^>]*>[^<]*</a>\s*</div>` }}
 {{ replaceRE $legacyShare "" .Content | safeHTML }}
 </article>
+{{- with partial "keywords.html" . }}
+<nav class="keywords" aria-label="كلمات مفتاحية" data-pagefind-ignore>
+<h2>كلمات مفتاحية</h2>
+<ul>
+{{- range . }}<li><a href="/search/?q={{ . | urlquery }}">{{ . }}</a></li>{{ end }}
+</ul>
+</nav>
+{{- end }}
+<script>
+/* Reading-progress fallback for browsers without scroll-driven animations. */
+(function(){if(window.CSS&&CSS.supports("animation-timeline: scroll()"))return;
+var bar=document.querySelector(".reading-progress");if(!bar)return;var ticking=false;
+function update(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;
+bar.style.setProperty("--read",max>0?Math.min(1,h.scrollTop/max):0);ticking=false;}
+addEventListener("scroll",function(){if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});
+update();})();
+</script>
 <div data-pagefind-ignore>{{ partial "interaction.html" . }}</div>
 </main>
 {{ end }}
