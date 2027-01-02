@@ -47,7 +47,7 @@ jobs:
     # fail: false — النتيجة تقرير في Job Summary ينبّه على الروابط الميتة
     # فعلاً (404/410) دون إفشال سير العمل أو إرسال بريد فشل بسبب
     # Timeout مؤقت أو حجب آلي من موقع خارجي
-    if: github.event_name != 'push'
+    if: github.event_name != 'push' && (github.event_name != 'schedule' || github.event.schedule == '0 6 * * 1')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -76,7 +76,7 @@ jobs:
   lighthouse:
     name: Lighthouse (live site)
     # الأداء يُقاس على الموقع الحي أسبوعياً أو يدوياً، لا مع كل نشر
-    if: github.event_name != 'push'
+    if: github.event_name != 'push' && (github.event_name != 'schedule' || github.event.schedule == '0 6 * * 1')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
