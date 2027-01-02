@@ -1,0 +1,27 @@
+{{- /* Sudanz keywords: front-matter `keywords` wins; otherwise derive from
+       axis + tag (split on ·) + السودان + section name. Deduped, max 8. */ -}}
+{{- $candidates := slice -}}
+{{- with .Params.keywords -}}
+  {{- if reflect.IsSlice . -}}
+    {{- range . }}{{ $candidates = $candidates | append (printf "%v" .) }}{{ end -}}
+  {{- else -}}
+    {{- range split (replace . "," "،") "،" }}{{ $candidates = $candidates | append . }}{{ end -}}
+  {{- end -}}
+{{- else -}}
+  {{- with .Params.axis }}{{ $candidates = $candidates | append . }}{{ end -}}
+  {{- with .Params.tag -}}
+    {{- range split . "·" }}{{ $candidates = $candidates | append . }}{{ end -}}
+  {{- end -}}
+  {{- $candidates = $candidates | append "السودان" -}}
+  {{- with .CurrentSection }}{{ with .Title }}{{ $candidates = $candidates | append . }}{{ end }}{{ end -}}
+{{- end -}}
+{{- $seen := dict -}}
+{{- $out := slice -}}
+{{- range $candidates -}}
+  {{- $kw := trim . " " -}}
+  {{- if and $kw (not (index $seen $kw)) (lt (len $out) 8) -}}
+    {{- $seen = merge $seen (dict $kw true) -}}
+    {{- $out = $out | append $kw -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}
