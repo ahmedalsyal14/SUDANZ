@@ -1,9 +1,7 @@
 ---
-image: "/images/2027-01-02-awwal-park.jpg"
-imagealt: "ملعب الأول بارك في الرياض من الداخل"
-imagecaption: "ملعب الأول بارك في الرياض | Alina.chiorean / ويكيميديا كومنز"
-imagelicenseurl: "https://commons.wikimedia.org/wiki/File:Inside_King_Saud_University_Stadium.jpg"
-imagelicenselabel: "CC BY-SA 4.0"
+image: "/images/2027-01-02-derby-score.jpg"
+imagealt: "لقطة من مدرجات ملعب الأول بارك مع لوحة نهاية المباراة ٠-١"
+imagecaption: "صورة وصلت إلى سودانز"
 title: "الهلال يحسم ديربي الرياض بهدف مندش ويبتعد بالصدارة ست نقاط عن النصر"
 date: 2027-01-02
 axis: "رياضة وكرة"
