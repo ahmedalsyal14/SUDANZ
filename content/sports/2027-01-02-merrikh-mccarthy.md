@@ -1,5 +1,5 @@
 ---
-image: "/images/2027-01-02-mccarthy-portrait.jpg"
+image: "/images/2027-01-02-mccarthy-face.jpg"
 imagealt: "بيني مكارثي مهاجم جنوب أفريقيا السابق"
 imagecaption: "بيني مكارثي | East Ham Bull / ويكيميديا كومنز"
 imagelicenseurl: "https://commons.wikimedia.org/wiki/File:BenniMcCarthy.jpg"
