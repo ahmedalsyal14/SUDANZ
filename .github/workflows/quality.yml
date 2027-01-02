@@ -1,8 +1,8 @@
 name: Sudanz quality checks
 on:
-  push:
-    branches: ["main"]
   schedule:
+    # يومياً 08:00 بتوقيت الرياض — فحص الروابط الداخلية والصور على الموقع المبني
+    - cron: "0 5 * * *"
     # الاثنين 09:00 بتوقيت الرياض — فحص أسبوعي لروابط المصادر وأداء الموقع الحي
     - cron: "0 6 * * 1"
   workflow_dispatch:
@@ -11,9 +11,8 @@ permissions:
 jobs:
   links-internal:
     name: Check internal links and images (lychee offline)
-    # عند كل نشر: الروابط الداخلية والصور فقط، دون أي طلب شبكة خارجي،
-    # فينتهي الفحص خلال ثوانٍ ولا تعيقه أعطال المواقع الخارجية المؤقتة
-    if: github.event_name == 'push'
+    # على المجدول (يومياً) وعند التشغيل اليدوي: الروابط الداخلية والصور فقط،
+    # دون أي طلب شبكة خارجي، فينتهي الفحص خلال ثوانٍ ولا تعيقه أعطال المواقع الخارجية
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -31,6 +30,7 @@ jobs:
           # وهي عين الروابط الداخلية المطلوب فحصها في هذا المستوى
           args: --offline --no-progress --root-dir public './public/**/*.html'
           fail: true
+          lycheeVersion: 0.24.2
           jobSummary: true
           format: json
           output: lychee/results-internal.json
@@ -62,6 +62,7 @@ jobs:
         with:
           args: --config lychee.toml --no-progress --root-dir public './public/**/*.html'
           fail: false
+          lycheeVersion: 0.24.2
           jobSummary: true
           format: json
           output: lychee/results.json
