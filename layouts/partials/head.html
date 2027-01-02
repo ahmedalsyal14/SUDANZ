@@ -25,11 +25,14 @@
 <meta property="og:url" content="{{ .Permalink }}">
 <meta property="og:image" content="{{ $imgAbs }}">
 {{- if eq $img .Params.image }}{{ with .Params.imagealt }}<meta property="og:image:alt" content="{{ . }}">{{ end }}{{ end }}
+{{- $keywords := slice }}
+{{- if .IsPage }}{{ $keywords = partial "keywords.html" . }}{{ end }}
 {{- if .IsPage }}
 <meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
 <meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">
 {{- with .Params.axis }}<meta property="article:section" content="{{ . }}">{{ end }}
-{{- with .Params.tag }}<meta property="article:tag" content="{{ . }}">{{ end }}
+{{- with $keywords }}<meta name="keywords" content="{{ delimit . ", " }}">{{ end }}
+{{- range $keywords }}<meta property="article:tag" content="{{ . }}">{{ end }}
 {{- end }}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ $title }}">
@@ -51,6 +54,7 @@
   "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
   "inLanguage" "ar"
   "articleSection" (.Params.axis | default .Section)
+  "keywords" (delimit $keywords ", ")
 }}
 <script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
 {{- $crumbs := dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" (slice
@@ -259,6 +263,67 @@ body.dark .scores-feed{background:#13181e;border-color:#ffffff30}
 #search{--pagefind-ui-scale:.95;--pagefind-ui-primary:var(--green);--pagefind-ui-text:var(--ink);--pagefind-ui-background:var(--card);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--paper);--pagefind-ui-border-width:1px;--pagefind-ui-border-radius:14px;--pagefind-ui-font:inherit}
 #search .pagefind-ui__search-input{font-family:inherit}
 #search .pagefind-ui__result-title{font-weight:700}
+
+/* ===== v3 polish: beauty + smooth browsing (preview) ===== */
+::selection{background:var(--green);color:#fff7e0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px;box-shadow:0 0 0 5px color-mix(in srgb,var(--green) 22%,transparent)}
+.topbar nav a,.toggle,.btn,.share a,.footer-links a,.readmore{transition:color .2s,background-color .2s,border-color .2s,transform .2s}
+.btn:hover{transform:translateY(-1px)}
+.share a:hover{transform:translateY(-1px)}
+
+/* cards: gentle lift, deeper shadow, slow image zoom */
+.card{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-hi);border-color:color-mix(in srgb,var(--gold) 55%,var(--line))}
+.card-img{overflow:hidden}
+.card-img img{transition:transform .35s ease}
+.card:hover .card-img img{transform:scale(1.045)}
+.card h3 a{transition:color .2s}
+
+/* entrance: subtle rise-in, staggered in grids */
+@keyframes sudanz-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card,.article-head,.article-copy,.pricebox,.policy{animation:sudanz-rise .45s ease both}
+.grid .card:nth-child(2),.news-grid .card:nth-child(2){animation-delay:.05s}
+.grid .card:nth-child(3),.news-grid .card:nth-child(3){animation-delay:.1s}
+.grid .card:nth-child(4),.news-grid .card:nth-child(4){animation-delay:.15s}
+.grid .card:nth-child(n+5),.news-grid .card:nth-child(n+5){animation-delay:.2s}
+.article-copy{animation-delay:.08s}
+
+/* article links: gold underline that sweeps in on hover */
+.article-copy a{color:var(--link);font-weight:600;text-decoration:none;padding-bottom:1px;
+  background-image:linear-gradient(var(--gold),var(--gold));
+  background-repeat:no-repeat;background-position:100% 100%;background-size:100% 2px;
+  transition:background-size .25s ease,color .2s}
+.article-copy a:hover{background-size:0% 2px;color:var(--green)}
+body.dark .article-copy a:hover{color:#4cc38a}
+.source-links a{font-weight:400}
+
+/* reading progress: thin gold bar, scroll-driven where supported */
+.reading-progress{position:fixed;top:0;inset-inline-start:0;z-index:60;height:4px;width:100%;
+  background:linear-gradient(90deg,var(--gold),var(--red));
+  transform-origin:100% 50%;transform:scaleX(var(--read,0));pointer-events:none}
+@supports (animation-timeline:scroll()){
+  .reading-progress{animation:sudanz-progress linear both;animation-timeline:scroll(root block)}
+  @keyframes sudanz-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+
+/* keywords block under the article, after the sources */
+.keywords{max-width:76ch;margin:30px auto 0;padding-top:18px;border-top:1px dashed var(--line)}
+.keywords h2{font-size:15px;font-weight:700;color:var(--label);margin:0 0 10px}
+.keywords ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.keywords a{display:inline-flex;align-items:center;min-height:36px;padding:2px 14px;border-radius:999px;
+  font-size:14px;font-weight:600;color:var(--link);
+  background:color-mix(in srgb,var(--green) 8%,transparent);
+  border:1px solid color-mix(in srgb,var(--green) 30%,transparent);
+  transition:background-color .2s,color .2s,border-color .2s,transform .2s}
+.keywords a::before{content:"#";color:var(--gold);font-weight:700;margin-inline-end:4px}
+.keywords a:hover{background:var(--green);color:#fff7e0;border-color:var(--green);transform:translateY(-2px)}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .card:hover,.btn:hover,.share a:hover,.keywords a:hover{transform:none}
+  .card:hover .card-img img{transform:none}
+}
 </style>
 <link rel="stylesheet" href="/interaction.css">
 <link rel="stylesheet" href="/offline-status.css">
